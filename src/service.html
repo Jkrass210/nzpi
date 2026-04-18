@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+@@include('html/components/head.html',{"title":"Сервис"})
+
+<body>
+  @@include('html/boxs/preloader.html')
+
+  <div class="container-wrapper">
+    <div class="main-aside">
+      @@include('html/components/aside.html')
+    </div>
+    <div class="main-body">
+      @@include('html/components/header.html')
+      <main class="main">
+        <div class="path">
+          <div class="container">
+            <div class="path__line">
+              <a href="#" class="path-link">Главная страница</a>
+              <span class="path-link">Сервис</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="page-title">
+          <div class="container">
+            <h1 class="page-title__text">Сервис</h1>
+          </div>
+        </div>
+
+        <section class="mt-40">
+          <div class="container">
+            <div class="service">
+              <ul class="service__list list-reset js-box-leav">
+                <li class="js-item-leav">
+                  <article class="card-service">
+                    <div class="card-service__top">
+                      <span class="card-service__box-img">
+                        <img src="img/card-service/1.svg" alt="svg">
+                      </span>
+                      <h3 class="card-service__title">Гарантийный и послегарантийный ремонт</h3>
+                    </div>
+                    <p class="card-service__desc">
+                      Ремонтируем оборудование в течение гарантийного срока и после его окончания.
+                    </p>
+                  </article>
+                </li>
+
+                <li class="js-item-leav">
+                  <article class="card-service">
+                    <div class="card-service__top">
+                      <span class="card-service__box-img">
+                        <img src="img/card-service/2.svg" alt="svg">
+                      </span>
+                      <h3 class="card-service__title">Запчасти и ремонтные комплекты</h3>
+                    </div>
+                    <p class="card-service__desc">
+                      Поставляем любые запасные детали и комплекты для ремонта. При необходимости направим специалиста
+                      на ваше предприятие для обслуживания и ремонта трамбовок.
+                    </p>
+                  </article>
+                </li>
+
+                <li class="js-item-leav">
+                  <article class="card-service">
+                    <div class="card-service__top">
+                      <span class="card-service__box-img">
+                        <img src="img/card-service/3.svg" alt="svg">
+                      </span>
+                      <h3 class="card-service__title">Доработка инструмента</h3>
+                    </div>
+                    <p class="card-service__desc">
+                      Вносим изменения в конструкцию по вашим предложениям, если они технически обоснованы и безопасны.
+                    </p>
+                  </article>
+                </li>
+
+                <li class="js-item-leav">
+                  <article class="card-service">
+                    <div class="card-service__top">
+                      <span class="card-service__box-img">
+                        <img src="img/card-service/4.svg" alt="svg">
+                      </span>
+                      <h3 class="card-service__title">Консультации</h3>
+                    </div>
+                    <p class="card-service__desc">
+                      Консультируем по запуску, эксплуатации и ремонту инструмента нашего производства.
+                    </p>
+                  </article>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="mt-124 ">
+          <div class="container">
+            <div class="box-guarantee bg-gray-20">
+              <div class="box-guarantee__top">
+                <h4 class="box-guarantee__title">
+                  Гарантия
+                  <span>до 6 месяцев</span>
+                </h4>
+                <p class="box-guarantee__desc">В случае выхода из строя инструмента в период действия гарантии —
+                  производим бесплатный ремонт <b>без Акта рекламаций в течение 5 дней</b></p>
+              </div>
+              <div class="box-guarantee__bottom">
+                <ul class="list-guarantee list-reset js-box-guarantee">
+                  <li class="js-item-guarantee">
+                    <article class="card-guarantee">
+                      <span class="card-guarantee__top">
+                        <img src="img/card-guarantee/1.svg" alt="svg">
+                      </span>
+                      <p class="card-guarantee__desc">Всегда на связи для быстрой поставки и замены инструмента</p>
+                    </article>
+                  </li>
+                  <li class="js-item-guarantee">
+                    <article class="card-guarantee">
+                      <span class="card-guarantee__top">
+                        <img src="img/card-guarantee/2.svg" alt="svg">
+                      </span>
+                      <p class="card-guarantee__desc">Предоставляем для испытаний без оплаты*</p>
+                    </article>
+                  </li>
+                  <li class="js-item-guarantee">
+                    <article class="card-guarantee">
+                      <span class="card-guarantee__top">
+                        <img src="img/card-guarantee/3.svg" alt="svg">
+                      </span>
+                      <p class="card-guarantee__desc">Поставляем любые запчасти и ремкомплекты</p>
+                    </article>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+
+        @@include('html/boxs/box-callback.html')
+      </main>
+      @@include('html/components/footer.html')
+      @@include('html/components/modal.html')
+      @@include('html/boxs/cookie.html')
+    </div>
+  </div>
+</body>
+
+</html>

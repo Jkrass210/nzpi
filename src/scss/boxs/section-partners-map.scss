@@ -1,0 +1,28 @@
+.section-partners-map {
+  .container {
+    position: relative;
+  }
+  .box-partners-map {
+    position: absolute;
+    top: -60px;
+    right: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(936 / 1452 * 100%);
+    @media (max-width: 1200px) {
+      width: calc(100% - 44px - 44px);
+      //height: calc(192px + (548 - 192) * ((100vw - 360px) / (1200 - 360)));
+      top: auto;
+      right: 44px;
+      left: 44px;
+      bottom: 0;
+      align-items: end;
+    }
+    @media (max-width: 1000px) {
+      width: calc(100% - 16px - 16px);
+      right: 16px;
+      left: 16px;
+    }
+  }
+}

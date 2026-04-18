@@ -1,0 +1,20 @@
+.title {
+  color: var(--black, #252423);
+  font-family: var(--font-family);
+  font-size: 30px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 120%;
+  @media (max-width: 1400px) {
+    font-size: 24px;
+  }
+  @media (max-width: 1000px) {
+    font-size: 20px;
+  }
+  &-mob {
+    display: none;
+    @media (max-width: 1000px) {
+      display: block;
+    }
+  }
+}

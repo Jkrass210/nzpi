@@ -1,0 +1,54 @@
+.form-type-1 {
+  &__group-input {
+    position: relative;
+    margin-bottom: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    @media (max-width: 1000px) {
+      margin-bottom: 24px;
+    }
+  }
+
+  .input-type-1 {
+    width: calc(50% - 12px);
+    @media (max-width: 1000px) {
+      width: 100%;
+    }
+  }
+
+  .textarea-type-1 {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: calc(50% - 12px);
+    @media (max-width: 1000px) {
+      position: static;
+      width: 100%;
+    }
+  }
+
+  &__group-btn {
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    @media (max-width: 1400px) {
+      margin-bottom: 12px;
+    }
+  }
+
+  .submit-type-1 {
+    width: calc(50% - 12px);
+    @media (max-width: 1000px) {
+      width: 100%;
+    }
+  }
+
+  .checkbox-type-1 {
+    width: calc(50% - 12px);
+    @media (max-width: 1000px) {
+      width: 100%;
+    }
+  }
+}

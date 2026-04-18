@@ -1,0 +1,113 @@
+.quote {
+  padding: 112px 36px 36px;
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  background-color: var(--white, #FFF);
+  background-image: url('../img/quote/bg.svg');
+  background-repeat: no-repeat;
+  background-position: top 36px left 36px;
+  @media (max-width: 1000px) {
+    gap: 24px;
+    padding: 96px 24px 24px;
+    background-position: top 24px center;
+  }
+  &.half {
+    max-width: 100%;
+    width: 646px;
+  }
+  &__desc {
+    margin: 0 !important;
+    color: var(--black, #252423);
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 130%;
+    @media (max-width: 1000px) {
+      font-size: 18px;
+    }
+  }
+  a {
+    color: var(--green, #15B747);
+    text-decoration: underline;
+    transition: color 0.4s ease-in-out;
+    @media (min-width: 1001px) {
+      &:focus-visible,&:hover {
+        color: var(--black);
+      }
+    }
+  }
+  &__person {
+    min-height: 64px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    padding-left: 80px;
+    @media (max-width: 1000px) {
+      min-height: 56px;
+      padding-left: 68px;
+    }
+  }
+  &__img {
+    margin: 0 !important;
+    position: absolute;
+    overflow: hidden;
+    top: 0;
+    left: 0;
+    width: 64px;
+    height: 64px;
+    border-radius: 100%;
+    flex-shrink: 0;
+    background-color: var(--gray-20, #EDEDED);
+    @media (max-width: 1000px) {
+      width: 56px;
+      height: 56px;
+    }
+    picture {
+      align-items: center;
+      justify-content: center;
+    }
+    img{
+      min-width: 64px;
+      max-width: 64px;
+      min-height: 64px;
+      max-height: 64px;
+      object-fit: cover;
+      @media (max-width: 1000px) {
+        min-width: 56px;
+        max-width: 56px;
+        min-height: 56px;
+        max-height: 56px;
+      }
+    }
+  }
+  &__info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  h3.quote__title {
+    margin: 0 !important;
+    color: var(--black, #252423);
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 130%;
+    @media (max-width: 1000px) {
+      font-size: 17px;
+    }
+  }
+  p.quote__info-text {
+    color: var(--text-gray, #B7B7B6);
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 130%;
+    @media (max-width: 1000px) {
+      font-size: 14px;
+    }
+  }
+}

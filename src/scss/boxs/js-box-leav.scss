@@ -1,0 +1,52 @@
+.js-box-leav {
+  .js-item-leav {
+    opacity: 0;
+    transform: translateX(100px);
+    @media (max-width: 1000px) {
+      animation: none !important;
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .js-item-leav:nth-child(odd) {
+    transform: translateX(-100px);
+    @media (max-width: 1000px) {
+      transform: none;
+    }
+  }
+  &.is-visible {
+    .js-item-leav {
+      animation: leavSlide 0.7s ease forwards;
+    }
+
+    .js-item-leav:nth-child(1) { animation-delay: 0.1s; }
+    .js-item-leav:nth-child(2) { animation-delay: 0.2s; }
+    .js-item-leav:nth-child(3) { animation-delay: 0.3s; }
+    .js-item-leav:nth-child(4) { animation-delay: 0.4s; }
+  }
+}
+
+@keyframes leavSlide {
+  0% {
+    opacity: 0;
+    transform: translateX(var(--start-offset));
+  }
+
+  70% {
+    opacity: 1;
+    transform: translateX(calc(var(--start-offset) * -0.15));
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.js-item-leav:nth-child(odd) {
+  --start-offset: -100px;
+}
+
+.js-item-leav:nth-child(even) {
+  --start-offset: 100px;
+}

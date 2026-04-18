@@ -1,0 +1,18 @@
+.service {
+  &__list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    overflow: hidden;
+    @media (max-width: 1200px) {
+      gap: 28px;
+    }
+    @media (max-width: 1000px) {
+      margin: 0 auto;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      max-width: 100%;
+      width: 450px;
+    }
+  }
+}

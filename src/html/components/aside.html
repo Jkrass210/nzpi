@@ -1,0 +1,159 @@
+<aside class="aside js-aside">
+  <button class="aside__btn-open btn-reset js-aside-open">
+    <span class="text">
+      Открыть меню
+    </span>
+    <span class="svg">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+        <use xlink:href="img/sprite.svg#btnAsideOpen"></use>
+      </svg>
+    </span>
+  </button>
+
+  <article class="aside-menu js-aside-menu">
+    <button class="aside-menu__close btn-reset js-aside-close">
+      <span class="svg">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <use xlink:href="img/sprite.svg#btnAsideClose"></use>
+        </svg>
+      </span>
+
+      <span class="svg-mob">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <use xlink:href="img/sprite.svg#dropDown1BtnClose"></use>
+        </svg>
+      </span>
+    </button>
+    <div class="aside-menu__top point js-aside-point">
+      @@include('./logo-menu.html')
+    </div>
+    <div class="aside-menu__middle point js-aside-point">
+      <nav class="aside-menu__nav">
+        <ul class="aside-menu__list list-reset js-scroll-box">
+          <li class="aside-menu__item">
+            <a href="#" class="link-nav">
+              <span class="text">О заводе</span>
+            </a>
+          </li>
+          <li class="aside-menu__item">
+            <a href="#" class="link-nav">
+              <span class="text">Каталог</span>
+            </a>
+          </li>
+          <li class="aside-menu__item">
+            <a href="#" class="link-nav">
+              <span class="text">Гарантия</span>
+            </a>
+          </li>
+          <li class="aside-menu__item">
+            <a href="#" class="link-nav">
+              <span class="text">Доставка</span>
+            </a>
+          </li>
+          <li class="aside-menu__item">
+            <a href="#" class="link-nav">
+              <span class="text">Сервис</span>
+            </a>
+          </li>
+          <li class="aside-menu__item">
+            <a href="#" class="link-nav">
+              <span class="text">Видео обзоры</span>
+            </a>
+          </li>
+          <li class="aside-menu__item">
+            <a href="#" class="link-nav">
+              <span class="text">Партнеры</span>
+            </a>
+          </li>
+          <li class="aside-menu__item">
+            <a href="#" class="link-nav">
+              <span class="text">Пригласить в тендер</span>
+            </a>
+          </li>
+          <li class="aside-menu__item">
+            <a href="#" download="#" class="link-nav download">
+              <span class="text">Скачать каталог</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+    <div class="aside-menu__bottom point js-aside-point">
+      <div class="aside-menu__contacts">
+        <div class="box-info">
+          <span class="name">Адрес</span>
+          <span class="text">
+            Нижний Новгород,<br> ул.Костина, д.3, помещение 53
+          </span>
+        </div>
+
+        <div class="box-info">
+          <span class="name">Телефон</span>
+          <ul class="list list-reset">
+            <li>
+              <a href="tel:+7 915 942-50-87" class="tel">+7 915 942-50-87</a>
+            </li>
+            <li>
+              <a href="tel:+7 831 281-79-39" class="tel">+7 831 281-79-39</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="box-info">
+          <span class="name">Эл. адрес</span>
+          <ul class="list list-reset">
+            <li>
+              <a href="mailto:sale1@triton-pnevmo.ru" class="mailto">sale1@triton-pnevmo.ru</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="box-info">
+          <span class="name">Часы работы</span>
+          <span class="text">
+            Пн-Пт с 8:00 до 18:00
+          </span>
+        </div>
+      </div>
+
+      <button class="link-order-call btn-reset js-open-modal" data-modal="call-order">
+        <span class="text">
+          Заказать звонок
+        </span>
+      </button>
+
+      <div class="group-network">
+        <ul class="group-network__list list-reset">
+          <li>
+            <a href="" target="_blank" class="link-network">
+              <span class="svg">
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                  <use xlink:href="img/sprite.svg#linkNetworkTg"></use>
+                </svg>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="" target="_blank" class="link-network">
+              <span class="svg">
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                  <use xlink:href="img/sprite.svg#linkNetworkMax"></use>
+                </svg>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="" target="_blank" class="link-network">
+              <span class="svg">
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                  <use xlink:href="img/sprite.svg#linkNetworkVk"></use>
+                </svg>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+</aside>

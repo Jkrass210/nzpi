@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+@@include('html/components/head.html',{"title":"404"})
+<body>
+  @@include('html/boxs/preloader.html')
+
+  <div class="container-wrapper">
+    <div class="main-aside">
+      @@include('html/components/aside.html')
+    </div>
+    <div class="main-body">
+      @@include('html/components/header.html')
+      <main class="main">
+        <div class="error-page">
+          <div class="container">
+            <div class="error-page__content">
+              <div class="error-page__box-img">
+                <img src="img/404/404.svg" alt="404">
+              </div>
+              <div class="error-page__box-desc">
+                <p>К сожалению запрашиваемая страница не найдена или удалена.<br> Воспользуйтесь поиском или перейдите на <a href="">каталог</a></a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+      @@include('html/components/footer.html')
+      @@include('html/components/modal.html')
+      @@include('html/boxs/cookie.html')
+    </div>
+  </div>
+</body>
+</html>

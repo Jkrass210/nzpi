@@ -1,0 +1,24 @@
+.box-delivery {
+  min-height: 86px;
+  margin-top: 16px;
+  border-radius: 24px;
+  border: 1px solid var(--gray-20, #EDEDED);
+  padding: 24px 24px 24px 72px;
+  color: #000;
+  font-size: 15px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 130%;
+  background-image: url("../img/box-delivery/del.svg");
+  background-repeat: no-repeat;
+  background-position: top 24px left 24px;
+  @media (max-width: 1400px) {
+    margin: 0px;
+  }
+  @media (max-width: 1000px) {
+    margin-top: 36px;
+    padding: 60px 16px 20px 16px;
+    background-position: top 20px left 16px;
+    background-size: 36px 36px;
+  }
+}

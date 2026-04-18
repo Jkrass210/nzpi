@@ -1,0 +1,27 @@
+.card-about {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  .box-img {
+    display: flex;
+    align-items: center;
+    justify-content: start;
+    img {
+      width: 64px;
+      height: 64px;
+      flex-shrink: 0;
+    }
+  }
+  .desc {
+    color: var(--black, #252423);
+    font-family: var(--font-family);
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 125%;
+    @media (max-width: 1400px) {
+      font-size: 16px;
+    }
+  }
+}

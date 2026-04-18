@@ -1,0 +1,27 @@
+.submit-type-1 {
+  padding: 5px 24px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  color: var(--white, #FFF);
+  font-family: var(--font-family);
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 120%;
+  background-color: var(--green, #15B747);
+  @media (max-width: 1400px) {
+    height: 60px;
+  }
+  @media (max-width: 1000px) {
+    font-size: 16px;
+    height: 56px;
+  }
+  @media (min-width: 1001px) {
+    &:focus-visible, &:hover {
+      background-color: var(--green-hover);
+    }
+  }
+}

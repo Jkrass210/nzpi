@@ -1,0 +1,176 @@
+.btn {
+  &-download {
+    padding: 5px 24px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border-radius: 16px;
+    border: 1px solid var(--gray-20, #EDEDED);
+    color: var(--black, #252423);
+    font-family: var(--font-family);
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 120%;
+    transition: background-color 0.4s ease-in-out, color 0.4s ease-in-out, border-color 0.4s ease-in-out;
+    .svg {
+      width: 20px;
+      height: 20px;
+      border-radius: 100%;
+      background-color: var(--green);
+      display: flex;
+      color: var(--white);
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.4s ease-in-out, color 0.4s ease-in-out;
+    }
+    @media (min-width: 1001px) {
+      &:focus-visible,
+      &:hover {
+        background-color: var(--green);
+        border-color: var(--green);
+        color: var(--white);
+        .svg {
+          background-color: var(--white);
+          color: var(--green);
+        }
+      }
+    }
+
+    @media (max-width: 1400px) {
+      padding: 5px 12px;
+      height: 44px;
+      font-size: 15px;
+      
+    }
+  }
+
+  &-burger {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    color: var(--white);
+    background-color: var(--green, #15B747);
+  }
+
+  &-service {
+    white-space: nowrap;
+    padding: 5px 24px;
+    width: 312px;
+    max-width: 100%;
+    display: flex;
+    align-items: center;
+    height: 64px;
+    justify-content: center;
+    border-radius: 20px;
+    color: var(--white, #FFF);
+    font-family: var(--second-family);
+    font-size: 19px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 115%; /* 21.85px */
+    background: var(--black, #252423);
+    transition: background 0.4s ease-in-out;
+    @media (min-width: 1001px) {
+      &:focus-visible,
+      &:hover {
+        background: linear-gradient(0deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.04) 100%), var(--black, #252423);
+      }
+    }
+    @media (max-width: 1400px) {
+      width: 259px;
+      font-size: 18px;
+    }
+    @media (max-width: 1000px) {
+      width: 100%;
+      height: 56px;
+      font-size: 18px;
+    }
+  }
+
+  &-order {
+    max-width: 100%;
+    width: 330px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 56px;
+    padding: 5px 16px;
+    border-radius: 16px;
+    color: var(--white, #FFF);
+    font-size: 17px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 120%;
+    background-color: var(--green, #15B747);
+    @media (min-width: 1001px) {
+      &:focus-visible,&:hover {
+        background-color: var(--green-hover);
+      }
+    }
+    @media (max-width: 1400px) {
+      width: 290px;
+    }
+
+    @media (max-width: 1000px) {
+      width: 147px;
+      height: 44px;
+      font-size: 14px;
+      padding: 5px 5px;
+    }
+  }
+
+  &-partners {
+    max-width: 100%;
+    width: 336px;
+    height: 64px;
+    color: var(--white, #FFF);
+    font-size: 19px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 115%;
+    border-radius: 20px;
+    background-color: var(--green, #15B747);
+    @media (min-width: 1001px) {
+      &:focus-visible,&:hover {
+        background-color: var(--green-hover);
+      }
+    }
+    @media (max-width: 1200px) {
+      width: 256px;
+      height: 56px;
+    }
+    @media (max-width: 1000px) {
+      width: 100%;
+      font-size: 16px;
+      height: 52px;
+    }
+  }
+
+  &-company-details {
+    width: 100%;
+    height: 52px;
+    padding: 5px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    color: var(--black, #252423);
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 120%;
+    background-color: var(--gray-10, #F5F5F5);
+    @media (min-width: 1001px) {
+      &:focus-visible,&:hover {
+        background-color: var(--gray-30);
+      }
+    }
+  }
+}

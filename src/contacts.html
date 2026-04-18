@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+@@include('html/components/head.html',{"title":"Контакты"})
+
+<body>
+  @@include('html/boxs/preloader.html')
+
+  <div class="container-wrapper">
+    <div class="main-aside">
+      @@include('html/components/aside.html')
+    </div>
+    <div class="main-body">
+      @@include('html/components/header.html')
+      <main class="main">
+        <div class="path">
+          <div class="container">
+            <div class="path__line">
+              <a href="#" class="path-link">Главная страница</a>
+              <span class="path-link">Контакты</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="page-title">
+          <div class="container">
+            <h1 class="page-title__text">Контакты</h1>
+          </div>
+        </div>
+
+        <section class="mt-40">
+          <div class="container">
+            <div class="box-contacts">
+              <div class="box-contacts__info">
+                <div class="box-contacts__top-group">
+                  <div class="box-info">
+                    <span class="name">Адрес</span>
+                    <span class="text">Нижний Новгород,<br> ул.Костина, д.3, помещение 53</span>
+                  </div>
+                  <div class="box-info">
+                    <span class="name">Телефон</span>
+                    <span class="box-info__group">
+                      <a href="tel:+7 915 942-50-87" class="phone">+7 915 942-50-87</a>
+                      <a href="tel:+7 831 281-79-39" class="phone">+7 831 281-79-39</a>
+                    </span>
+                  </div>
+                  <div class="box-info">
+                    <span class="name">Эл. адрес</span>
+                    <a href="mailto:sale1@triton-pnevmo.ru" class="mail">sale1@triton-pnevmo.ru</a>
+                  </div>
+                  <div class="box-info">
+                    <span class="name">Часы работы</span>
+                    <span class="text">Пн-Пт с 8:00 до 18:00</span>
+                  </div>
+                  <div class="box-info">
+                    <span class="name">Наши соц. сети</span>
+                    <div class="group-network">
+                      <ul class="group-network__list list-reset">
+                        <li>
+                          <a href="" target="_blank" class="link-network">
+                            <span class="svg">
+                              <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                                <use xlink:href="img/sprite.svg#linkNetworkTg"></use>
+                              </svg>
+                            </span>
+                          </a>
+                        </li>
+                        <li>
+                          <a href="" target="_blank" class="link-network">
+                            <span class="svg">
+                              <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                                <use xlink:href="img/sprite.svg#linkNetworkMax"></use>
+                              </svg>
+                            </span>
+                          </a>
+                        </li>
+                        <li>
+                          <a href="" target="_blank" class="link-network">
+                            <span class="svg">
+                              <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                                <use xlink:href="img/sprite.svg#linkNetworkVk"></use>
+                              </svg>
+                            </span>
+                          </a>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+                <div class="box-contacts__bottom-group">
+                  <button class="btn-company-details btn-reset js-open-modal" data-modal="company-details">
+                    <span class="text">
+                      Реквизиты компании
+                    </span>
+                  </button>
+                </div>
+              </div>
+              <div class="map-contacts" id="map-contacts"></div>
+              <script>
+                ymaps.ready(init);
+                function init() {
+                  const isMobile = window.innerWidth <= 1000;
+                  const center = isMobile
+                    ? [56.312160, 43.990715] // центр для мобилки
+                    : [56.312045, 43.987257]; // центр для десктопа
+                  const iconSize = isMobile
+                    ? [40, 50] // меньше иконка
+                    : [55, 70];
+                  const iconOffset = isMobile
+                    ? [-15, -40]
+                    : [-10, -20];
+                  const map = new ymaps.Map("map-contacts", {
+                    center: center,
+                    zoom: 15,
+                    controls: []
+                  });
+                  map.behaviors.disable('scrollZoom');
+                  const placemark = new ymaps.Placemark(
+                    [56.312160, 43.990715],
+                    {
+                      hintContent: "Моя метка",
+                      balloonContent: "Описание"
+                    },
+                    {
+                      iconLayout: 'default#image',
+                      iconImageHref: 'img/contacts/local.svg',
+                      iconImageSize: iconSize,
+                      iconImageOffset: iconOffset
+                    }
+                  );
+                  map.geoObjects.add(placemark);
+                }
+              </script>
+            </div>
+          </div>
+        </section>
+
+        @@include('html/boxs/box-callback.html')
+      </main>
+      @@include('html/components/footer.html')
+      @@include('html/components/modal.html')
+      @@include('html/boxs/cookie.html')
+    </div>
+  </div>
+</body>
+
+</html>

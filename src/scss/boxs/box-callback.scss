@@ -1,0 +1,25 @@
+.box-callback {
+  &__content {
+    padding: 56px;
+    border-radius: 24px;
+    background-color: var(--white, #FFF);
+
+    @media (max-width: 1400px) {
+      padding: 36px;
+    }
+
+    @media (max-width: 1000px) {
+      padding: 24px;
+    }
+  }
+
+  .section-title-1 {
+    @media (max-width: 1000px) {
+      align-items: center;
+
+      &__desc {
+        text-align: center;
+      }
+    }
+  }
+}

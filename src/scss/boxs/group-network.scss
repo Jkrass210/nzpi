@@ -1,0 +1,10 @@
+.group-network {
+  &__list {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    li {
+      flex: 1;
+    }
+  }
+}

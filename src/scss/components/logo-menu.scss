@@ -1,0 +1,27 @@
+.logo-menu {
+  position: relative;
+  display: flex;
+
+  img {
+    width: 296px;
+    height: 56px;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border: 1px solid var(--black);
+    opacity: 0;
+    transition: opacity 0.4s ease-in-out;
+  }
+
+  @media (min-width: 1001px) {
+    &:focus-visible {
+      &::after {
+        opacity: 1;
+      }
+    }
+  }
+
+}

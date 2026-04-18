@@ -1,0 +1,62 @@
+.box-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  .name {
+    color: var(--text-gray, #B7B7B6);
+    font-family: var(--font-family);
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 115%;
+  }
+  .text {
+    color: var(--black, #252423);
+    font-family: var(--font-family);
+    font-size: 17px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 120%;
+  }
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .tel {
+    color: var(--black, #252423);
+    font-family: var(--font-family);
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 120%;
+    transition: color 0.4s ease-in-out;
+    @media (min-width: 1001px) {
+      &:focus-visible,&:hover {
+        color: var(--green-hover);
+      }
+    }
+  }
+  .mailto {
+    position: relative;
+    white-space: nowrap;
+    color: var(--black, #252423);
+    font-family: var(--font-family);
+    font-size: 17px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 120%;
+    transition: color 0.4s ease-in-out;
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0 0 -2px 0;
+      border-bottom: 1px solid var(--green);
+    }
+    @media (min-width: 1001px) {
+      &:focus-visible,&:hover {
+        color: var(--green);
+      }
+    }
+  }
+}

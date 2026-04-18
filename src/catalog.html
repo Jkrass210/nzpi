@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+@@include('html/components/head.html',{"title":"Каталог товаров"})
+
+<body>
+  @@include('html/boxs/preloader.html')
+
+  <div class="container-wrapper">
+    <div class="main-aside">
+      @@include('html/components/aside.html')
+    </div>
+    <div class="main-body">
+      @@include('html/components/header.html')
+      <main class="main">
+        <div class="path">
+          <div class="container">
+            <div class="path__line">
+              <a href="#" class="path-link">Главная страница</a>
+              <span class="path-link">Каталог</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="page-title">
+          <div class="container">
+            <h1 class="page-title__text">Каталог товаров</h1>
+          </div>
+        </div>
+
+        <section class="section box-production">
+          <div class="container">
+            <div class="box-production__content">
+              <div class="box-production__box-list mt-40">
+
+                <ul class="production-list list-reset">
+                  <li class="production-item">
+                    <article class="card-product">
+                      <a href="#" class="card-product__link">
+                        <span class="name">Пневмоинструмент</span>
+                      </a>
+                      <h3 class="card-product__title">Пневмоинструмент</h3>
+                      <div class="card-product__box-img">
+                        <img src="img/card-product/1.png" alt="Пневмоинструмент">
+                      </div>
+                    </article>
+                  </li>
+
+                  <li class="production-item">
+                    <article class="card-product">
+                      <a href="#" class="card-product__link">
+                        <span class="name">Электроинструмент</span>
+                      </a>
+                      <h3 class="card-product__title">Электроинструмент</h3>
+                      <div class="card-product__box-img">
+                        <img src="img/card-product/2.png" alt="Электроинструмент">
+                      </div>
+                    </article>
+                  </li>
+
+                  <li class="production-item">
+                    <article class="card-product">
+                      <a href="#" class="card-product__link">
+                        <span class="name">Оснастка</span>
+                      </a>
+                      <h3 class="card-product__title">Оснастка</h3>
+                      <div class="card-product__box-img">
+                        <img src="img/card-product/3.png" alt="Оснастка">
+                      </div>
+                    </article>
+                  </li>
+
+                  <li class="production-item">
+                    <article class="card-product">
+                      <a href="#" class="card-product__link">
+                        <span class="name">Окрасочное оборудование</span>
+                      </a>
+                      <h3 class="card-product__title">Окрасочное <b>оборудование</b></h3>
+                      <div class="card-product__box-img">
+                        <img src="img/card-product/4.png" alt="Оснастка">
+                      </div>
+                    </article>
+                  </li>
+
+                  <li class="production-item">
+                    <article class="card-product">
+                      <a href="#" class="card-product__link">
+                        <span class="name">Ручной инструмент</span>
+                      </a>
+                      <h3 class="card-product__title">Ручной инструмент</h3>
+                      <div class="card-product__box-img">
+                        <img src="img/card-product/5.png" alt="Ручной инструмент">
+                      </div>
+                    </article>
+                  </li>
+
+                </ul>
+
+              </div>
+            </div>
+          </div>
+        </section>
+
+        @@include('html/boxs/box-service.html')
+        @@include('html/boxs/static-text.html')
+      </main>
+      @@include('html/components/footer.html')
+      @@include('html/components/modal.html')
+      @@include('html/boxs/cookie.html')
+    </div>
+  </div>
+</body>
+
+</html>

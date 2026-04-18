@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru">
+@@include('html/components/head.html',{"title":"Главная"})
+<body>
+  @@include('html/boxs/preloader.html')
+
+  <div class="container-wrapper">
+    <div class="main-aside">
+      @@include('html/components/aside.html')
+    </div>
+    <div class="main-body">
+      @@include('html/components/header.html')
+      <main class="main">
+        @@include('html/boxs/main-slider.html')
+        @@include('html/boxs/box-production.html')
+        @@include('html/boxs/box-service.html')
+        @@include('html/boxs/box-about.html')
+        @@include('html/boxs/box-customers.html')
+        @@include('html/boxs/box-callback.html')
+      </main>
+      @@include('html/components/footer.html')
+      @@include('html/components/modal.html')
+      @@include('html/boxs/cookie.html')
+    </div>
+  </div>
+</body>
+</html>

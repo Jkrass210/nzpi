@@ -1,0 +1,15 @@
+.box-partners {
+  position: relative;
+  z-index: 1;
+  max-width: 460px;
+  min-height: 264px;
+  @media (max-width: 1200px) {
+    pointer-events: none;
+    max-width: 100%;
+    min-height: 100%;
+    padding-bottom: 525px;
+  }
+  @media (max-width: 1000px) {
+    padding-bottom: calc(202px + (525 - 202) * ((100vw - 360px) / (1200 - 360)));
+  }
+}

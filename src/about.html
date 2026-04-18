@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ru">
+@@include('html/components/head.html',{"title":"О компании"})
+
+<body>
+  @@include('html/boxs/preloader.html')
+
+  <div class="container-wrapper">
+    <div class="main-aside">
+      @@include('html/components/aside.html')
+    </div>
+    <div class="main-body">
+      @@include('html/components/header.html')
+      <main class="main">
+        <div class="path">
+          <div class="container">
+            <div class="path__line">
+              <a href="#" class="path-link">Главная страница</a>
+              <span class="path-link">О компании</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="page-title">
+          <div class="container">
+            <h1 class="page-title__text">О компании</h1>
+          </div>
+        </div>
+
+        <section class="mt-40">
+          <div class="container">
+            <div class="about-hero">
+              <div class="about-hero__desc">
+                <p>ООО «Нижегородский Завод Пневматического Инструмента» — российский производитель пневматического
+                  инструмента полного цикла. Изготавливаем инструмент на собственных мощностях.</p>
+              </div>
+              <div class="about-hero__banner js-banner-video" data-video="https://vkvideo.ru/video_ext.php?oid=-121445927&id=456249083&hash=4946f17bc50d7c93&hd=3">
+                <!--<img src="img/about-hero/about-hero.jpg" alt="img"> если изображение -->
+                <!--<iframe src="https://vkvideo.ru/video_ext.php?oid=-121445927&id=456249083&hash=4946f17bc50d7c93&hd=3" width="1280" height="720" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;" frameborder="0" allowfullscreen></iframe>-->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="mt-124">
+          <div class="container">
+            <div class="about-production">
+              <div class="section-title-1">
+                <h2 class="section-title-1__title">Как производим</h2>
+              </div>
+
+              <div class="static-text mt-28">
+                <p>Опты производства накопленный годами позволил нам прийти и к оптимальному производственному циклу с
+                  использованием только качественного сырья и проверенных методов их обработки и подготовки</p>
+              </div>
+
+              <div class="about-production__box-swiper mt-40">
+                <div class="about-production__box-swiper-wrapp">
+                  <div class="swiper-about-production swiper">
+                    <div class="swiper-wrapper">
+                      <div class="swiper-slide">
+                        <article class="card-about-production">
+                          <span class="card-about-production__box-img">
+                            <img src="img/card-about-production/1.jpg" alt="img">
+                          </span>
+                          <div class="card-about-production__content">
+                            <h4 class="card-about-production__title">Используемые <br>материалы</h4>
+
+                            <div class="card-about-production__desc">
+                              <p>Испольуем конструкционные стали:<br> 40Х, 30ХГСН2А, 65Г.</p>
+                            </div>
+                          </div>
+                        </article>
+                      </div>
+
+                      <div class="swiper-slide">
+                        <article class="card-about-production">
+                          <span class="card-about-production__box-img">
+                            <img src="img/card-about-production/1.jpg" alt="img">
+                          </span>
+                          <div class="card-about-production__content">
+                            <h4 class="card-about-production__title">Подготовка <br>материалов</h4>
+
+                            <div class="card-about-production__desc">
+                              <p>Поршневая группа проходит термообработку и шлифовку. <br>Шток покрываем твердым хромом.
+                              </p>
+                            </div>
+                          </div>
+                        </article>
+                      </div>
+
+                      <div class="swiper-slide">
+                        <article class="card-about-production">
+                          <span class="card-about-production__box-img">
+                            <img src="img/card-about-production/1.jpg" alt="img">
+                          </span>
+                          <div class="card-about-production__content">
+                            <h4 class="card-about-production__title">Сборка <br>и настройка</h4>
+
+                            <div class="card-about-production__desc">
+                              <p>Инструмент собираем селективным способом — детали подбираются по размерам для точной
+                                посадки.</p>
+                            </div>
+                          </div>
+                        </article>
+                      </div>
+
+                      <div class="swiper-slide">
+                        <article class="card-about-production">
+                          <span class="card-about-production__box-img">
+                            <img src="img/card-about-production/1.jpg" alt="img">
+                          </span>
+                          <div class="card-about-production__content">
+                            <h4 class="card-about-production__title">Отличительные <br>особенности</h4>
+
+                            <div class="card-about-production__desc">
+                              <p>В уплотнениях применяем техническую кожу, а не сальниковую набивку. Это снижает износ и
+                                увеличивает ресурс инструмента.</p>
+                            </div>
+                          </div>
+                        </article>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="swiper-nav-group">
+                  <div class="swiper-nav-group__btns">
+                    <button class="swiper-nav-group-btn btn-reset --prev">
+                      <span class="svg">
+                        <svg width="26" height="14" viewBox="0 0 26 14" fill="none">
+                          <use xlink:href="img/sprite.svg#swiperBtnPrev"></use>
+                        </svg>
+                      </span>
+                    </button>
+
+                    <button class="swiper-nav-group-btn btn-reset --next">
+                      <span class="svg">
+                        <svg width="50" height="14" viewBox="0 0 50 14" fill="none">
+                          <use xlink:href="img/sprite.svg#swiperBtnNext"></use>
+                        </svg>
+                      </span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="mt-124">
+          <div class="container">
+            <div class="section-title-1 width600">
+              <h2 class="section-title-1__title">Как производитель, обеспечиваем все виды ремонта и обслуживания</h2>
+            </div>
+
+            <div class="services mt-40">
+              <ul class="services__list list-reset">
+                <li>
+                  <article class="card-services">
+                    <div class="card-services__box-mg">
+                      <img src="img/card-services/1.svg" alt="svg">
+                    </div>
+                    <h3 class="card-services__title">Гарантийный и послегарантийный ремонт</h3>
+                  </article>
+                </li>
+                <li>
+                  <article class="card-services">
+                    <div class="card-services__box-mg">
+                      <img src="img/card-services/2.svg" alt="svg">
+                    </div>
+                    <h3 class="card-services__title">Поставку любых деталей и ремонтных комплектов</h3>
+                  </article>
+                </li>
+                <li>
+                  <article class="card-services">
+                    <div class="card-services__box-mg">
+                      <img src="img/card-services/3.svg" alt="svg">
+                    </div>
+                    <h3 class="card-services__title">Осуществляем доработку инструмента по вашим требованиям</h3>
+                  </article>
+                </li>
+                <li>
+                  <article class="card-services">
+                    <div class="card-services__box-mg">
+                      <img src="img/card-services/4.svg" alt="svg">
+                    </div>
+                    <h3 class="card-services__title">Техническую поддержку по эксплуатации</h3>
+                  </article>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="mt-124">
+          <div class="container">
+            <div class="section-title-1">
+              <h2 class="section-title-1__title">Видео с производства и инструментом</h2>
+            </div>
+            <div class="video-gallery mt-40">
+              <div class="video-gallery__box-swiper">
+                <div class="swiper-video-gallery swiper">
+                  <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                      <article class="card-video">
+                        <button class="card-video__btn js-open-modal btn-reset js-open-video-iframe"
+                          data-modal="viewer-video"
+                          data-iframe-video="https://vkvideo.ru/video_ext.php?oid=-29043952&id=456240132&hash=b218fdd5b550ee82&hd=4">
+                          <span>
+                            Производственный цех завода компании ООО "Тритон-ЛТД-Пневмо"
+                          </span>
+                        </button>
+                        <div class="box-video">
+                          <span class="tag">2:14</span>
+                          <span class="play">
+                            <svg width="52" height="52" viewBox="0 0 52 52" fill="none">
+                              <use xlink:href="img/sprite.svg#videoPlay"></use>
+                            </svg>
+                          </span>
+                          <img src="img/card-video/1.jpg" alt="img">
+                        </div>
+                        <h3 class="card-video__title">
+                          Производственный цех завода компании ООО "Тритон-ЛТД-Пневмо"
+                        </h3>
+                      </article>
+                    </div>
+
+                    <div class="swiper-slide">
+                      <article class="card-video">
+                        <button class="card-video__btn js-open-modal btn-reset js-open-video-iframe"
+                          data-modal="viewer-video"
+                          data-iframe-video="https://vkvideo.ru/video_ext.php?oid=-137289250&id=456242653&hash=530e70b30e7b2835&hd=4">
+                          <span>
+                            Трамбовка ТПВ-3АУ-М (Тритон-Пневмо) vs Kawasaki (Япония). Сравнение пневматических трамбовок.
+                          </span>
+                        </button>
+                        <div class="box-video">
+                          <span class="tag">2:14</span>
+                          <span class="play">
+                            <svg width="52" height="52" viewBox="0 0 52 52" fill="none">
+                              <use xlink:href="img/sprite.svg#videoPlay"></use>
+                            </svg>
+                          </span>
+                          <img src="img/card-video/2.jpg" alt="img">
+                        </div>
+                        <h3 class="card-video__title">
+                          Трамбовка ТПВ-3АУ-М (Тритон-Пневмо) vs Kawasaki (Япония). Сравнение пневматических трамбовок.
+                        </h3>
+                      </article>
+                    </div>
+
+                    <div class="swiper-slide">
+                      <article class="card-video">
+                        <button class="card-video__btn js-open-modal btn-reset js-open-video-iframe"
+                          data-modal="viewer-video"
+                          data-iframe-video="https://vkvideo.ru/video_ext.php?oid=-96855066&id=456239480&hash=01484cd4eb76a0ca&hd=4">
+                          <span>
+                            Пневматическая трамбовка - Тпв8 разборка и сборка
+                          </span>
+                        </button>
+                        <div class="box-video">
+                          <span class="tag">2:14</span>
+                          <span class="play">
+                            <svg width="52" height="52" viewBox="0 0 52 52" fill="none">
+                              <use xlink:href="img/sprite.svg#videoPlay"></use>
+                            </svg>
+                          </span>
+                          <img src="img/card-video/3.jpg" alt="img">
+                        </div>
+                        <h3 class="card-video__title">
+                          Пневматическая трамбовка - Тпв8 разборка и сборка
+                        </h3>
+                      </article>
+                    </div>
+
+                    <div class="swiper-slide">
+                      <article class="card-video">
+                        <button class="card-video__btn js-open-modal btn-reset js-open-video-iframe"
+                          data-modal="viewer-video"
+                          data-iframe-video="https://vkvideo.ru/video_ext.php?oid=-137289250&id=456242653&hash=530e70b30e7b2835&hd=4">
+                          <span>
+                            Трамбовка ТПВ-3АУ-М (Тритон-Пневмо) vs Kawasaki (Япония). Сравнение пневматических трамбовок.
+                          </span>
+                        </button>
+                        <div class="box-video">
+                          <span class="tag">2:14</span>
+                          <span class="play">
+                            <svg width="52" height="52" viewBox="0 0 52 52" fill="none">
+                              <use xlink:href="img/sprite.svg#videoPlay"></use>
+                            </svg>
+                          </span>
+                          <img src="img/card-video/2.jpg" alt="img">
+                        </div>
+                        <h3 class="card-video__title">
+                          Трамбовка ТПВ-3АУ-М (Тритон-Пневмо) vs Kawasaki (Япония). Сравнение пневматических трамбовок.
+                        </h3>
+                      </article>
+                    </div>
+                  </div>
+                  <div class="pagination">
+                    <div class="pagination-nav arrow">
+                      <a href="#" class="pagination-btn --prev">
+                        <span class="svg">
+                          <svg width="26" height="14" viewBox="0 0 26 14" fill="none">
+                            <use xlink:href="img/sprite.svg#paginationBtnPrev"></use>
+                          </svg>
+                        </span>
+                      </a>
+
+                      <a href="#" class="pagination-btn --next">
+                        <span class="svg">
+                          <svg width="26" height="14" viewBox="0 0 26 14" fill="none">
+                            <use xlink:href="img/sprite.svg#paginationBtnNext"></use>
+                          </svg>
+                        </span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="mt-124">
+          <div class="container">
+            <div class="section-title-1">
+              <h2 class="section-title-1__title">Наши патенты, сертификаты и лицен</h2>
+            </div>
+
+            <div class="licenses mt-40">
+              <div class="licenses__box-swiper">
+                <div class="swiper-licenses swiper">
+                  <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                      <article class="card-licenses">
+                        <a href="img/card-licenses/1.jpg" class="card-licenses__link" data-fslightbox="gallery">
+                          <img src="img/card-licenses/1.jpg" alt="img">
+                        </a>
+                      </article>
+                    </div>
+
+                    <div class="swiper-slide">
+                      <article class="card-licenses">
+                        <a href="img/card-licenses/2.jpg" class="card-licenses__link" data-fslightbox="gallery">
+                          <img src="img/card-licenses/2.jpg" alt="img">
+                        </a>
+                      </article>
+                    </div>
+
+                    <div class="swiper-slide">
+                      <article class="card-licenses">
+                        <a href="img/card-licenses/3.jpg" class="card-licenses__link" data-fslightbox="gallery">
+                          <img src="img/card-licenses/3.jpg" alt="img">
+                        </a>
+                      </article>
+                    </div>
+
+                    <div class="swiper-slide">
+                      <article class="card-licenses">
+                        <a href="img/card-licenses/4.jpg" class="card-licenses__link" data-fslightbox="gallery">
+                          <img src="img/card-licenses/4.jpg" alt="img">
+                        </a>
+                      </article>
+                    </div>
+                  </div>
+                  <div class="swiper-nav-group">
+                    <div class="swiper-nav-group__btns">
+                      <button class="swiper-nav-group-btn btn-reset --prev">
+                        <span class="svg">
+                          <svg width="26" height="14" viewBox="0 0 26 14" fill="none">
+                            <use xlink:href="img/sprite.svg#swiperBtnPrev"></use>
+                          </svg>
+                        </span>
+                      </button>
+
+                      <button class="swiper-nav-group-btn btn-reset --next">
+                        <span class="svg">
+                          <svg width="50" height="14" viewBox="0 0 50 14" fill="none">
+                            <use xlink:href="img/sprite.svg#swiperBtnNext"></use>
+                          </svg>
+                        </span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+      @@include('html/components/footer.html')
+      @@include('html/components/modal.html')
+      @@include('html/boxs/cookie.html')
+    </div>
+  </div>
+</body>
+
+</html>

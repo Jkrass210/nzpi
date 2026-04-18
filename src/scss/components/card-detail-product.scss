@@ -1,0 +1,209 @@
+.card-detail-product {
+  padding: 24px;
+  height: 100%;
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  justify-content: space-between;
+  background: var(--white, #FFF);
+  transition: box-shadow 0.4s ease-in-out;
+
+  @media (max-width: 1000px) {
+    padding: 12px;
+  }
+
+  @media (min-width: 1001px) {
+    &:hover {
+      box-shadow: 0 10px 20px 0 #00000019;
+    }
+  }
+
+  
+  &__top {
+    display: flex;
+    position: relative;
+    width: 100%;
+    min-height: 216px;
+    max-height: 216px;
+    @media (max-width: 1000px) {
+      min-height: 90px;
+      max-height: 90px;
+    }
+  }
+  .card-tags {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    gap: 4px;
+    flex-direction: column;
+    @media (max-width: 1000px) {
+      gap: 2px;
+    }
+  }
+  .card-tag {
+    width: fit-content;
+    padding: 8px;
+    border-radius: 8px;
+    color: var(--white, #FFF);
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 120%;
+    background-color: var(--text-gray);
+    &.new {
+      background-color: var(--green, #15B747);
+    }
+    &.sale {
+      color: var(--black);
+      background-color: var(--yellow_darker, #F6CF02);;
+    }
+    @media (max-width: 1000px) {
+      padding: 4px 8px;
+      font-size: 12px;
+    }
+  }
+  &__box-img {
+    width: 100%;
+    min-height: 216px;
+    max-height: 216px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    @media (max-width: 1000px) {
+      min-height: 90px;
+      max-height: 90px;
+    }
+    img {
+      width: 100%;
+      min-height: 216px;
+      max-height: 216px;
+      object-fit: cover;
+      @media (max-width: 1000px) {
+        min-height: 90px;
+        max-height: 90px;
+      }
+    }
+  }
+  &__bottom {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  &__title {
+    color: var(--black, #252423);
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 125%;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    @media (max-width: 1000px) {
+      font-size: 14px;
+      -webkit-line-clamp: 3;
+    }
+  }
+  &__status {
+    padding: 8px 0 12px;
+    @media (max-width: 1000px) {
+      padding: 4px 0 8px;
+    }
+    &.yes {
+      .status:last-child {
+        display: none;
+      }
+    }
+    &.none {
+      .status:first-child {
+        display: none;
+      }
+    }
+    .status {
+      height: 18px;
+      padding-left: 20px;
+      color: var(--black, #252423);
+      text-align: right;
+      font-size: 15px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: normal;
+      background-repeat: no-repeat;
+      background-position: left center;
+      &:first-child {
+        background-image: url('../img/status/yes.svg');
+      }
+      &:last-child {
+        background-image: url('../img/status/none.svg');
+      }
+      @media (max-width: 1000px) {
+        height: 17px;
+        font-size: 12px;
+      }
+    }
+  }
+  &__price {
+    margin-bottom: 20px;
+    color: var(--black, #252423);
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 120%;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    @media (max-width: 1000px) {
+      margin-bottom: 16px;
+      font-size: 16px;
+    }
+    b {
+      color: var(--black, #252423);
+      font-size: 18px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: 120%;
+      @media (max-width: 1000px) {
+        font-size: 13px;
+      }
+    }
+    .old {
+      text-decoration: line-through;
+      font-size: 13px;
+      color: var(--text-gray);
+      line-height: 100%;
+      @media (max-width: 1000px) {
+        font-size: 12px;
+      }
+    }
+  }
+  &__link {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 52px;
+    padding: 5px 24px;
+    border-radius: 16px;
+    color: var(--black, #252423);
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 120%;
+    background-color: var(--gray-20, #EDEDED);
+    transition: background-color 0.4s ease-in-out, color 0.4s ease-in-out;
+    @media (max-width: 1000px) {
+      border-radius: 12px;
+      height: 36px;
+      font-size: 14px;
+    }
+    @media (min-width: 1001px) {
+      &:focus-visible, &:hover {
+        color: var(--white);
+        background-color: var(--green);
+      }
+    }
+  }
+}

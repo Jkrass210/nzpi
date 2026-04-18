@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Текстовые стили</title>
+  <link href="css/normalize.min.css?_v=20260410131401" rel="stylesheet">
+  <link href="css/swiper-bundle.min.css?_v=20260410131401" rel="stylesheet">
+  <link href="css/style.css?_v=20260410131401" rel="stylesheet">
+
+  <script>
+    window.addEventListener('load', function () {
+      document.body.classList.remove('loading');
+      document.getElementById('preloader').style.display = 'none';
+    });
+  </script>
+
+  <script src="https://api-maps.yandex.ru/2.1/?apikey=93db7d8d-d126-4f79-9f10-621804bddd7f&lang=ru_RU&_v=20260410131401"></script>
+  
+  <script src="js/jquery-3.7.1.min.js?_v=20260410131401" defer></script>
+  <script src="js/jquery.validate.min.js?_v=20260410131401" defer></script>
+  <script src="js/jquery.inputmask.min.js?_v=20260410131401" defer></script>
+  <script src="js/swiper-bundle.min.js?_v=20260410131401" defer></script>
+  <script src="js/fslightbox.js?_v=20260410131401" defer></script>
+  <script type="module" src="js/main.js?_v=20260410131401"></script>
+</head>
+
+
+<body>
+  <div id="preloader">
+  <div class="loader"></div>
+</div>
+
+  <div class="container-wrapper">
+    <div class="main-aside">
+      <aside class="aside js-aside">
+  <button class="aside__btn-open btn-reset js-aside-open">
+    <span class="text">
+      Открыть меню
+    </span>
+    <span class="svg">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+        <use xlink:href="img/sprite.svg#btnAsideOpen"></use>
+      </svg>
+    </span>
+  </button>
+
+  <article class="aside-menu js-aside-menu">
+    <button class="aside-menu__close btn-reset js-aside-close">
+      <span class="svg">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <use xlink:href="img/sprite.svg#btnAsideClose"></use>
+        </svg>
+      </span>
+
+      <span class="svg-mob">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <use xlink:href="img/sprite.svg#dropDown1BtnClose"></use>
+        </svg>
+      </span>
+    </button>
+    <div class="aside-menu__top point js-aside-point">
+      <a href="/" class="logo-menu">
+  <img src="img/logo/logo-menu.svg" alt="logo">
+</a>
+    </div>
+    <div class="aside-menu__middle point js-aside-point">
+      <nav class="aside-menu__nav">
+        <ul class="aside-menu__list list-reset js-scroll-box">
+          <li class="aside-menu__item">
+            <a href="#" class="link-nav">
+              <span class="text">О заводе</span>
+            </a>
+          </li>
+          <li class="aside-menu__item">
+            <a href="#" class="link-nav">
+              <span class="text">Каталог</span>
+            </a>
+          </li>
+          <li class="aside-menu__item">
+            <a href="#" class="link-nav">
+              <span class="text">Гарантия</span>
+            </a>
+          </li>
+          <li class="aside-menu__item">
+            <a href="#" class="link-nav">
+              <span class="text">Доставка</span>
+            </a>
+          </li>
+          <li class="aside-menu__item">
+            <a href="#" class="link-nav">
+              <span class="text">Сервис</span>
+            </a>
+          </li>
+          <li class="aside-menu__item">
+            <a href="#" class="link-nav">
+              <span class="text">Видео обзоры</span>
+            </a>
+          </li>
+          <li class="aside-menu__item">
+            <a href="#" class="link-nav">
+              <span class="text">Партнеры</span>
+            </a>
+          </li>
+          <li class="aside-menu__item">
+            <a href="#" class="link-nav">
+              <span class="text">Пригласить в тендер</span>
+            </a>
+          </li>
+          <li class="aside-menu__item">
+            <a href="#" download="#" class="link-nav download">
+              <span class="text">Скачать каталог</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+    <div class="aside-menu__bottom point js-aside-point">
+      <div class="aside-menu__contacts">
+        <div class="box-info">
+          <span class="name">Адрес</span>
+          <span class="text">
+            Нижний Новгород,<br> ул.Костина, д.3, помещение 53
+          </span>
+        </div>
+
+        <div class="box-info">
+          <span class="name">Телефон</span>
+          <ul class="list list-reset">
+            <li>
+              <a href="tel:+7 915 942-50-87" class="tel">+7 915 942-50-87</a>
+            </li>
+            <li>
+              <a href="tel:+7 831 281-79-39" class="tel">+7 831 281-79-39</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="box-info">
+          <span class="name">Эл. адрес</span>
+          <ul class="list list-reset">
+            <li>
+              <a href="mailto:sale1@triton-pnevmo.ru" class="mailto">sale1@triton-pnevmo.ru</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="box-info">
+          <span class="name">Часы работы</span>
+          <span class="text">
+            Пн-Пт с 8:00 до 18:00
+          </span>
+        </div>
+      </div>
+
+      <button class="link-order-call btn-reset js-open-modal" data-modal="call-order">
+        <span class="text">
+          Заказать звонок
+        </span>
+      </button>
+
+      <div class="group-network">
+        <ul class="group-network__list list-reset">
+          <li>
+            <a href="" target="_blank" class="link-network">
+              <span class="svg">
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                  <use xlink:href="img/sprite.svg#linkNetworkTg"></use>
+                </svg>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="" target="_blank" class="link-network">
+              <span class="svg">
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                  <use xlink:href="img/sprite.svg#linkNetworkMax"></use>
+                </svg>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="" target="_blank" class="link-network">
+              <span class="svg">
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                  <use xlink:href="img/sprite.svg#linkNetworkVk"></use>
+                </svg>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+</aside>
+    </div>
+    <div class="main-body">
+      <header class="header">
+  <div class="container">
+    <div class="header__wrapper">
+      <div class="header__line-top js-top-menu">
+        <div class="header__line-top_left js-top-point">
+          <button class="header__btn-open btn-reset js-aside-open">
+            <span class="svg">
+              <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                <use xlink:href="img/sprite.svg#btnAsideOpen"></use>
+              </svg>
+            </span>
+          </button>
+
+          <div class="header__box-logo">
+            <a href="/" class="logo">
+  <img class="logo-small" src="img/logo/logo-head.svg" alt="logo">
+  <img class="logo-big" src="img/logo/logo-menu.svg" alt="logo">
+</a>
+          </div>
+
+          <div class="header__btn-group">
+
+            <div class="drop-down-catalog">
+              <button class="drop-down-catalog__btn btn-reset">
+                <span class="svg">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <use xlink:href="img/sprite.svg#catalogBurger"></use>
+                  </svg>
+                </span>
+                <span class="text">
+                  Каталог
+                </span>
+              </button>
+
+              <div class="drop-down-catalog__box">
+                <ul class="drop-down-catalog__list list-reset">
+                  <li class="drop-down-catalog__item">
+                    <a href="#" class="drop-down-catalog__link">
+                      <span class="img">
+                        <picture><source srcset="img/drop-down-catalog/1.webp" type="image/webp"><img src="img/drop-down-catalog/1.png" alt="img"></picture>
+                      </span>
+                      <span class="text">Пневмоинструмент</span>
+                    </a>
+                  </li>
+                  <li class="drop-down-catalog__item">
+                    <a href="#" class="drop-down-catalog__link">
+                      <span class="img">
+                        <picture><source srcset="img/drop-down-catalog/2.webp" type="image/webp"><img src="img/drop-down-catalog/2.png" alt="img"></picture>
+                      </span>
+                      <span class="text">Электроинструмент</span>
+                    </a>
+                  </li>
+                  <li class="drop-down-catalog__item">
+                    <a href="#" class="drop-down-catalog__link">
+                      <span class="img">
+                        <picture><source srcset="img/drop-down-catalog/3.webp" type="image/webp"><img src="img/drop-down-catalog/3.png" alt="img"></picture>
+                      </span>
+                      <span class="text">Оснастка</span>
+                    </a>
+                  </li>
+                  <li class="drop-down-catalog__item">
+                    <a href="#" class="drop-down-catalog__link">
+                      <span class="img">
+                        <picture><source srcset="img/drop-down-catalog/4.webp" type="image/webp"><img src="img/drop-down-catalog/4.png" alt="img"></picture>
+                      </span>
+                      <span class="text">Окрасочное</span>
+                    </a>
+                  </li>
+                  <li class="drop-down-catalog__item">
+                    <a href="#" class="drop-down-catalog__link">
+                      <span class="img">
+                        <picture><source srcset="img/drop-down-catalog/5.webp" type="image/webp"><img src="img/drop-down-catalog/5.png" alt="img"></picture>
+                      </span>
+                      <span class="text">Ручной инструмент</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <a href="#" download="#" class="btn-download">
+              <span class="svg">
+                <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+                  <use xlink:href="img/sprite.svg#btnDownload"></use>
+                </svg>
+              </span>
+              <span class="text">
+                Скачать каталог
+              </span>
+            </a>
+          </div>
+        </div>
+        <div class="header__line-top_right js-top-point">
+          <div class="header__call-group">
+            <div class="drop-down-tipe-1">
+              <div class="drop-down-tipe-1__info box-info">
+                <span class="name">Телефон</span>
+                <a href="tel:+7 915 942-50-87" class="tel">+7 915 942-50-87</a>
+              </div>
+              <button class="drop-down-tipe-1__btn btn-reset">
+                <span class="svg">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <use xlink:href="img/sprite.svg#dropDown1BtnTel"></use>
+                  </svg>
+                </span>
+              </button>
+
+              <div class="drop-down-tipe-1__box">
+                <div class="drop-down-tipe-1__group-elem">
+                  <div class="box-info">
+                    <span class="name">Телефон</span>
+                    <ul class="list list-reset">
+                      <li>
+                        <a href="tel:+7 915 942-50-87" class="tel">+7 915 942-50-87</a>
+                      </li>
+                      <li>
+                        <a href="tel:+7 831 281-79-39" class="tel">+7 831 281-79-39</a>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div class="box-info">
+                    <span class="name">Эл. адрес</span>
+                    <ul class="list list-reset">
+                      <li>
+                        <a href="mailto:sale1@triton-pnevmo.ru" class="mailto">sale1@triton-pnevmo.ru</a>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div class="drop-down-tipe-1__box-btn">
+                    <!--drop-down-tipe-1-close-->
+                    <button class="link-order-call btn-reset drop-down-tipe-1-close js-open-modal" data-modal="call-order">
+                      <span class="text">
+                        Заказать звонок
+                      </span>
+                    </button>
+                  </div>
+                </div>
+
+
+                <div class="drop-down-tipe-1__box_close">
+                  <button class="drop-down-tipe-1__btn_close btn-reset drop-down-tipe-1-close">
+                    <span class="svg">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <use xlink:href="img/sprite.svg#dropDown1BtnClose"></use>
+                      </svg>
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <button class="link-order-call btn-reset js-open-modal" data-modal="call-order">
+              <span class="text">Заказать звонок</span>
+            </button>
+
+            <button class="btn-burger btn-reset js-aside-open">
+              <span class="svg">
+                <svg width="17" height="13" viewBox="0 0 17 13" fill="none">
+                  <use xlink:href="img/sprite.svg#burgerBtn"></use>
+                </svg>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="header__line-bottom">
+        <div class="search-1">
+  <form>
+    <div class="search-1__line">
+      <label class="search-1__label">
+        <input class="search-1__input" type="text" name="search" placeholder="Поиск инструмента">
+      </label>
+      <button class="search-1__btn btn-reset" type="submit">
+        <span class="text">Найти</span>
+        <span class="svg">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <use xlink:href="img/sprite.svg#search1Btn"></use>
+          </svg>
+        </span>
+      </button>
+    </div>
+  </form>
+</div>
+      </div>
+    </div>
+  </div>
+</header>
+      <main class="main">
+        <div class="path">
+          <div class="container">
+            <div class="path__line">
+              <a href="#" class="path-link">Главная страница</a>
+              <span class="path-link">Текстовые стили</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="page-title">
+          <div class="container">
+            <h1 class="page-title__text">Текстовые стили</h1>
+          </div>
+        </div>
+
+        <section class="mt-124">
+          <div class="container">
+            <div class="static-text">
+              <h1>Заголовок h1</h1>
+              <h2>Заголовок h2</h2>
+              <h3>Заголовок h3</h3>
+              <h4>Заголовок h4</h4>
+              <h5>Заголовок h5</h5>
+              <h6>Заголовок h6</h6>
+
+              <p>Внезапно, акционеры крупнейших компаний призваны к ответу. Ясность нашей позиции очевидна:
+                высококачественный прототип будущего проекта, в своём классическом представлении, допускает внедрение
+                инновационных методов управления процессами. Лишь сторонники тоталитаризма в науке, превозмогая
+                сложившуюся непростую экономическую ситуацию, <a href="#">своевременно верифицированы</a>.</p>
+
+              <p>Внезапно, акционеры крупнейших компаний призваны к ответу. Ясность нашей позиции очевидна:
+                высококачественный прототип будущего проекта, в своём классическом представлении, допускает внедрение
+                инновационных методов управления процессами. Лишь сторонники тоталитаризма в науке, превозмогая
+                сложившуюся непростую экономическую ситуацию, <a href="#">своевременно верифицированы</a>.</p>
+
+              <p>Внезапно, акционеры крупнейших компаний призваны к ответу. Ясность нашей позиции очевидна:
+                высококачественный прототип будущего проекта, в своём классическом представлении, допускает внедрение
+                инновационных методов управления процессами. Лишь сторонники тоталитаризма в науке, превозмогая
+                сложившуюся непростую экономическую ситуацию, <a href="#">своевременно верифицированы</a>.</p>
+
+              <ul>
+                <li>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Atque animi error repudiandae iure cum
+                  eius qui cupiditate inventore! Explicabo voluptates eius praesentium dolores magni vitae sapiente
+                  exercitationem beatae nam dolore.</li>
+                <li>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Cumque, voluptatum quibusdam libero quod
+                  repudiandae corrupti officiis explicabo. Temporibus obcaecati cupiditate saepe fuga fugiat blanditiis
+                  culpa accusantium, porro facere consectetur quod.</li>
+                <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Labore cupiditate voluptatum eveniet, a
+                  doloremque aliquid reprehenderit perspiciatis voluptate aspernatur magnam aut saepe incidunt pariatur
+                  placeat, necessitatibus quisquam dolores, velit ratione?</li>
+              </ul>
+
+              <ol>
+                <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quidem voluptatum expedita ea? Voluptas
+                  obcaecati labore distinctio exercitationem beatae commodi, officia, iste eaque optio necessitatibus
+                  reprehenderit consequatur corrupti molestiae dolorum facilis!</li>
+                <li>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quae enim cumque earum qui sapiente
+                  voluptatum officia nesciunt suscipit, ipsam voluptate iste illo molestias magnam vitae consequuntur
+                  sunt ipsum maxime eius.</li>
+                <li>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Laudantium tempora fugit maxime velit eum
+                  veritatis magnam, numquam corporis eveniet voluptates in est illo aspernatur magni aut libero, sint
+                  quisquam at!</li>
+                <li>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Molestias odio quae nostrum itaque
+                  possimus hic optio quia dolor autem tenetur animi tempora, temporibus, doloribus et, corporis dolore
+                  praesentium rerum? Tempore.</li>
+              </ol>
+
+              <h2>Чек-боксы</h2>
+
+              <label class="checkbox-type-1">
+                <input class="checkbox-type-1__input" type="checkbox" checked>
+                <span class="castom">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="11" viewBox="0 0 12 11" fill="none">
+                    <path d="M11.2 0.699951L3.85001 9.44995L0.700012 5.94995" stroke="#15B747" stroke-width="1.4"
+                      stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
+                </span>
+                <span class="checkbox-type-1__desc">
+                  Lorem ipsum dolor sit amet consectetur adipisicing elit. Tenetur ad illum laborum ullam harum
+                  doloremque, delectus vitae alias! Voluptatum dolore in amet blanditiis maiores fugiat deserunt
+                  dignissimos aut autem et. <a href="#">политикой обработки персональных данных</a>
+                </span>
+              </label>
+
+              <label class="checkbox-type-1">
+                <input class="checkbox-type-1__input" type="checkbox" checked>
+                <span class="castom">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="11" viewBox="0 0 12 11" fill="none">
+                    <path d="M11.2 0.699951L3.85001 9.44995L0.700012 5.94995" stroke="#15B747" stroke-width="1.4"
+                      stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
+                </span>
+                <span class="checkbox-type-1__desc">
+                  Lorem ipsum dolor sit amet consectetur adipisicing elit. Tenetur ad illum laborum ullam harum
+                  doloremque, delectus vitae alias! Voluptatum dolore in amet blanditiis maiores fugiat deserunt
+                  dignissimos aut autem et. <a href="#">политикой обработки персональных данных</a>
+                </span>
+              </label>
+
+              <h2>Радио-кнопки</h2>
+
+              <label class="radio-type-1">
+                <input class="radio-type-1__input" type="radio" name="1" checked>
+                <span class="castom"><i></i></span>
+                <span class="radio-type-1__desc">
+                  Lorem ipsum dolor sit amet consectetur adipisicing elit. Distinctio animi ipsam corporis aspernatur
+                  libero quas eaque, voluptates vero, aperiam adipisci omnis facere ex, laboriosam sapiente odio modi
+                  quaerat cupiditate earum.
+                </span>
+              </label>
+
+              <label class="radio-type-1">
+                <input class="radio-type-1__input" type="radio" name="1">
+                <span class="castom"><i></i></span>
+                <span class="radio-type-1__desc">
+                  Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquid, voluptate, molestias necessitatibus
+                  vitae suscipit aut esse possimus nam fuga dolorem, ducimus debitis commodi mollitia. Voluptates
+                  voluptatum neque aut ut esse.
+                </span>
+              </label>
+
+              <label class="radio-type-1">
+                <input class="radio-type-1__input" type="radio" name="1">
+                <span class="castom"><i></i></span>
+                <span class="radio-type-1__desc">
+                  Lorem ipsum dolor sit amet consectetur adipisicing elit. Reprehenderit id reiciendis accusantium magni
+                  assumenda mollitia necessitatibus voluptas ratione, harum nisi, dolorem, maxime qui earum nulla
+                  nesciunt dolorum ea autem! Nemo?
+                </span>
+              </label>
+
+              <h2>Цитаты</h2>
+
+              <div class="quote">
+                <p class="quote__desc">Внезапно, акционеры крупнейших компаний призваны к ответу. Ясность нашей позиции
+                  очевидна: высококачественный прототип будущего проекта, в своём классическом представлении, допускает
+                  внедрение инновационных методов управления процессами. Лишь сторонники тоталитаризма в науке,
+                  превозмогая сложившуюся непростую экономическую ситуацию, <a href="#">своевременно верифицированы</a>.
+                </p>
+                <div class="quote__person">
+                  <span class="quote__img">
+                    <picture><source srcset="img/quote/1.webp" type="image/webp"><img src="img/quote/1.jpg" alt="person"></picture>
+                  </span>
+                  <div class="quote__info">
+                    <h3 class="quote__title">Автор цитаты</h3>
+                    <p class="quote__info-text">Подпись если потребуется</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="quote half">
+                <p class="quote__desc">Внезапно, акционеры крупнейших компаний призваны к ответу. Ясность нашей позиции
+                  очевидна: высококачественный прототип будущего проекта, в своём классическом представлении, допускает
+                  внедрение инновационных методов управления процессами. Лишь сторонники тоталитаризма в науке,
+                  превозмогая сложившуюся непростую экономическую ситуацию, <a href="#">своевременно верифицированы</a>.
+                </p>
+                <div class="quote__person">
+                  <span class="quote__img">
+
+                  </span>
+                  <div class="quote__info">
+                    <h3 class="quote__title">Автор цитаты</h3>
+                    <p class="quote__info-text">Подпись если потребуется</p>
+                  </div>
+                </div>
+              </div>
+
+              <h2>Таблица</h2>
+
+              <div class="castom-table js-box-table">
+                <div class="castom-table-body">
+                  <div class="castom-table-body_line head">
+                    <div class="castom-table-body_column">Заголовок колонки</div>
+                    <div class="castom-table-body_column">Заголовок колонки</div>
+                    <div class="castom-table-body_column">Заголовок колонки</div>
+                    <div class="castom-table-body_column">Заголовок колонки</div>
+                  </div>
+                  <div class="castom-table-body_line">
+                    <div class="castom-table-body_column">Значение ячейки если оно больше чем одна или две строки</div>
+                    <div class="castom-table-body_column">Значение ячейки</div>
+                    <div class="castom-table-body_column">Значение ячейки</div>
+                    <div class="castom-table-body_column">Значение ячейки</div>
+                  </div>
+                  <div class="castom-table-body_line">
+                    <div class="castom-table-body_column">Значение ячейки</div>
+                    <div class="castom-table-body_column">Значение ячейки</div>
+                    <div class="castom-table-body_column">Значение ячейки</div>
+                    <div class="castom-table-body_column">Значение ячейки</div>
+                  </div>
+                  <div class="castom-table-body_line">
+                    <div class="castom-table-body_column">Значение ячейки</div>
+                    <div class="castom-table-body_column">Значение ячейки</div>
+                    <div class="castom-table-body_column">Значение ячейки</div>
+                    <div class="castom-table-body_column">Значение ячейки</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="castom-table js-box-table">
+                <div class="castom-table-body">
+                  <div class="castom-table-body_line head">
+                    <div class="castom-table-body_column">Заголовок колонки</div>
+                    <div class="castom-table-body_column">Заголовок колонки</div>
+                    <div class="castom-table-body_column">Заголовок колонки</div>
+                    <div class="castom-table-body_column">Заголовок колонки</div>
+                    <div class="castom-table-body_column">Заголовок колонки</div>
+                    <div class="castom-table-body_column">Значение ячейки</div>
+                  </div>
+                  <div class="castom-table-body_line">
+                    <div class="castom-table-body_column">Значение ячейки если оно больше чем одна или две строки</div>
+                    <div class="castom-table-body_column">Значение ячейки</div>
+                    <div class="castom-table-body_column">Значение ячейки</div>
+                    <div class="castom-table-body_column">Значение ячейки</div>
+                    <div class="castom-table-body_column">Значение ячейки</div>
+                    <div class="castom-table-body_column">Значение ячейки</div>
+                  </div>
+                  <div class="castom-table-body_line">
+                    <div class="castom-table-body_column">Значение</div>
+                    <div class="castom-table-body_column">Значение ячейки</div>
+                    <div class="castom-table-body_column">Значение ячейки</div>
+                    <div class="castom-table-body_column">Значение ячейки</div>
+                    <div class="castom-table-body_column">Значение ячейки</div>
+                    <div class="castom-table-body_column">Значение ячейки</div>
+                  </div>
+                  <div class="castom-table-body_line">
+                    <div class="castom-table-body_column">Значение ячейки если оно больше чем одна или две строки</div>
+                    <div class="castom-table-body_column">Значение ячейки</div>
+                    <div class="castom-table-body_column">Значение ячейки</div>
+                    <div class="castom-table-body_column">Значение ячейки</div>
+                    <div class="castom-table-body_column">Значение ячейки</div>
+                    <div class="castom-table-body_column">Значение ячейки</div>
+                  </div>
+                  <div class="castom-table-body_line">
+                    <div class="castom-table-body_column">Значение ячейки если оно больше чем одна или две строки</div>
+                    <div class="castom-table-body_column">Значение ячейки</div>
+                    <div class="castom-table-body_column">Значение ячейки</div>
+                    <div class="castom-table-body_column">Значение ячейки</div>
+                    <div class="castom-table-body_column">Значение ячейки</div>
+                    <div class="castom-table-body_column">Значение ячейки</div>
+                  </div>
+                  <div class="castom-table-body_line">
+                    <div class="castom-table-body_column">Значение ячейки</div>
+                    <div class="castom-table-body_column">Значение ячейки</div>
+                    <div class="castom-table-body_column">Значение ячейки</div>
+                    <div class="castom-table-body_column">Значение ячейки</div>
+                    <div class="castom-table-body_column">Значение ячейки</div>
+                    <div class="castom-table-body_column">Значение ячейки</div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer class="footer">
+  <div class="container">
+    <div class="footer__line">
+      <p><span>© 2026</span> Все права защищены</p>
+      <a href="#">Политика обработки персональных данных</a>
+    </div>
+  </div>
+</footer>
+      <div class="modal" id="send-reaction">
+  <div class="modal__body">
+    <button class="send-reaction__close btn-reset js-close-modal">
+      <span class="text">
+        Закрыть
+      </span>
+    </button>
+    <div class="send-reaction__window">
+      <div class="send-reaction__top">
+        <h3 class="send-reaction__title">Сообщение отправлено!</h3>
+        <p class="send-reaction__desc">Мы уже получили ваше сообщение. Мы свяжемся с вами в ближайшее время. Благодарим
+          за обращение в нашу компанию!</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="submit-application">
+  <div class="modal__body">
+    <button class="submit-application__close modal__close btn-reset js-close-modal">
+      <span class="svg">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M7 7L17 17M7 17L17 7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+      </span>
+    </button>
+    <div class="submit-application__window">
+      <h4 class="submit-application__title">Оставить заявку</h4>
+      <form class="js-form">
+        <div class="form-type-2">
+          <div class="form-type-2__group-input">
+            <label class="input-type-1">
+              <input class="input-type-1__input required" type="text" placeholder="Ваше имя">
+              <span class="error-message">Это поле не может быть пустым</span>
+            </label>
+            <label class="input-type-1">
+              <input class="input-type-1__input js-phone-mask required required-phone" type="text"
+                placeholder="Ваш телефон" inputmode="text">
+              <span class="error-message">Это поле не может быть пустым</span>
+            </label>
+            <label class="input-type-1">
+              <input class="input-type-1__input required required-mail" type="text" placeholder="Ваш эл. адрес">
+              <span class="error-message">Это поле не может быть пустым</span>
+            </label>
+            <label class="textarea-type-1">
+              <textarea class="textarea-type-1__textarea" placeholder="Сообщение"></textarea>
+            </label>
+          </div>
+          <div class="form-type-2__group-btn">
+            <button class="submit-type-1 btn-reset" type="submit">
+              <span class="text">
+                Отправить завяку
+              </span>
+            </button>
+          </div>
+          <div class="form-type-2__group-checkbox">
+            <label class="checkbox-type-1">
+              <input class="checkbox-type-1__input required-checkbox required" type="checkbox" checked="">
+              <span class="castom">
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="11" viewBox="0 0 12 11" fill="none">
+                  <path d="M11.2 0.699951L3.85001 9.44995L0.700012 5.94995" stroke="#15B747" stroke-width="1.4"
+                    stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </span>
+              <span class="checkbox-type-1__desc">
+                Нажимая отправить вы&nbsp;даёте согласие с&nbsp;<a href="#">политикой обработки персональных данных</a>
+              </span>
+            </label>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="request-documents">
+  <div class="modal__body">
+    <button class="submit-application__close modal__close btn-reset js-close-modal">
+      <span class="svg">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M7 7L17 17M7 17L17 7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+      </span>
+    </button>
+    <div class="submit-application__window">
+      <div class="submit-application__top-box">
+        <h4 class="submit-application__title">Запросить документы</h4>
+        <p class="submit-application__desc">Чтобы скачать документы оставьте ваши контакты и мы с вами свяжемся</p>
+      </div>
+      <form class="js-form">
+        <div class="form-type-2">
+          <div class="form-type-2__group-input">
+            <label class="input-type-1">
+              <input class="input-type-1__input required" type="text" placeholder="Ваше имя">
+              <span class="error-message">Это поле не может быть пустым</span>
+            </label>
+            <label class="input-type-1">
+              <input class="input-type-1__input js-phone-mask required required-phone" type="text"
+                placeholder="Ваш телефон" inputmode="text">
+              <span class="error-message">Это поле не может быть пустым</span>
+            </label>
+            <label class="input-type-1">
+              <input class="input-type-1__input required required-mail" type="text" placeholder="Ваш эл. адрес">
+              <span class="error-message">Это поле не может быть пустым</span>
+            </label>
+          </div>
+          <div class="form-type-2__group-btn">
+            <button class="submit-type-1 btn-reset" type="submit">
+              <span class="text">
+                Отправить завяку
+              </span>
+            </button>
+          </div>
+          <div class="form-type-2__group-checkbox">
+            <label class="checkbox-type-1">
+              <input class="checkbox-type-1__input required-checkbox required" type="checkbox" checked="">
+              <span class="castom">
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="11" viewBox="0 0 12 11" fill="none">
+                  <path d="M11.2 0.699951L3.85001 9.44995L0.700012 5.94995" stroke="#15B747" stroke-width="1.4"
+                    stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </span>
+              <span class="checkbox-type-1__desc">
+                Нажимая отправить вы&nbsp;даёте согласие с&nbsp;<a href="#">политикой обработки персональных данных</a>
+              </span>
+            </label>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="call-order">
+  <div class="modal__body">
+    <button class="submit-application__close modal__close btn-reset js-close-modal">
+      <span class="svg">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M7 7L17 17M7 17L17 7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+      </span>
+    </button>
+    <div class="submit-application__window">
+      <div class="submit-application__top-box">
+        <h4 class="submit-application__title">Заказать звонок</h4>
+      </div>
+      <form class="js-form">
+        <div class="form-type-2">
+          <div class="form-type-2__group-input">
+            <label class="input-type-1">
+              <input class="input-type-1__input required" type="text" placeholder="Ваше имя">
+              <span class="error-message">Это поле не может быть пустым</span>
+            </label>
+            <label class="input-type-1">
+              <input class="input-type-1__input js-phone-mask required required-phone" type="text"
+                placeholder="Ваш телефон" inputmode="text">
+              <span class="error-message">Это поле не может быть пустым</span>
+            </label>
+          </div>
+          <div class="form-type-2__group-btn">
+            <button class="submit-type-1 btn-reset" type="submit">
+              <span class="text">
+                Заказать звонок
+              </span>
+            </button>
+          </div>
+          <div class="form-type-2__group-checkbox">
+            <label class="checkbox-type-1">
+              <input class="checkbox-type-1__input required-checkbox required" type="checkbox" checked="">
+              <span class="castom">
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="11" viewBox="0 0 12 11" fill="none">
+                  <path d="M11.2 0.699951L3.85001 9.44995L0.700012 5.94995" stroke="#15B747" stroke-width="1.4"
+                    stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </span>
+              <span class="checkbox-type-1__desc">
+                Нажимая отправить вы&nbsp;даёте согласие с&nbsp;<a href="#">политикой обработки персональных данных</a>
+              </span>
+            </label>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="company-details">
+  <div class="modal__body">
+    <button class="company-details__close modal__close btn-reset js-close-modal">
+      <span class="svg">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M7 7L17 17M7 17L17 7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+      </span>
+    </button>
+    <div class="company-details__window">
+      <h3 class="company-details__title">ООО «НЗПИ»</h3>
+      <div class="company-details__group">
+        <box class="box-info">
+          <span class="name">Юридический адрес:</span>
+          <span class="text">Нижний Новгород, ул. Костина д.3, помещение 53</span>
+        </box>
+        <box class="box-info">
+          <span class="name">Почтовый адрес:</span>
+          <span class="text">603000, Нижний Новгород, а/я 63</span>
+        </box>
+        <box class="box-info">
+          <span class="name">Адрес офиса:</span>
+          <span class="text">Нижний Новгород, ул. Костина д. 3, помещение 53</span>
+        </box>
+        <box class="box-info">
+          <span class="name">Адрес производства:</span>
+          <span class="text">Нижний Новгород, ул. Национальная, д. 6А</span>
+        </box>
+        <box class="box-info">
+          <span class="name">ИНН ОГРН 1165275073490</span>
+          <span class="text">5260436091</span>
+        </box>
+        <box class="box-info">
+          <span class="name">ОГРН</span>
+          <span class="text">1165275073490</span>
+        </box>
+      </div>
+      <a href="#" download="#" class="link-requisites-info">
+        <span class="text">Скачать карточку предприятия</span>
+        <span class="svg">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <use xlink:href="img/sprite.svg#downloadReq"></use>
+          </svg>
+        </span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="viewer-video">
+  <div class="modal__body">
+    <button class="viewer-video__close modal__close btn-reset js-close-modal">
+      <span class="svg">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M7 7L17 17M7 17L17 7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+      </span>
+    </button>
+
+    <div class="viewer-video__window js-box-video-iframe">
+      <iframe src="" width="100%" height="100%" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;" frameborder="0" allowfullscreen></iframe>
+    </div>
+  </div>
+</div>
+      <div class="cookie">
+  <div class="container cookie__container">
+    <div class="cookie__window">
+      <div class="cookie__message">
+        <p class="desc">
+          Оставаясь на сайте вы соглашаетесь с <a href="#">Политикой обработки персональных</a> данных и с использованием cookie.
+        </p>
+      </div>
+      <div class="cookie__box-btn">
+        <button class="cookie__btn btn-reset">
+          <span class="text">Понятно</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+    </div>
+  </div>
+</body>
+
+</html>

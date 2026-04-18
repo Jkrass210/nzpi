@@ -1,0 +1,42 @@
+.checkbox-type-2 {
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  gap: 12px;
+  padding: 13px 20px;
+  &__input {
+    cursor: pointer;
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    &:checked {
+      & + .cactom {
+        svg {
+          opacity: 1;
+        }
+      }
+    }
+  }
+  .cactom {
+    width: 21px;
+    height: 21px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 4px;
+    background-color: var(--white);
+    border: 1px solid var(--gray-30, #E5E5E5);
+    svg {
+      opacity: 0;
+      transition: opacity 0.4s ease-in-out;
+    }
+  }
+  &__desc {
+    color: var(--black, #252423);
+    font-size: 17px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 125%;
+  }
+}

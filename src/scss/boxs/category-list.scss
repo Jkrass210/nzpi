@@ -1,0 +1,15 @@
+.category {
+  &-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 302px));
+    justify-content: center;
+    gap: 28px;
+    @media (max-width: 1200px) {
+      gap: 20px;
+    }
+    @media (max-width: 1000px) {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+  }
+}

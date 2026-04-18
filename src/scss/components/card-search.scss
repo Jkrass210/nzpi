@@ -1,0 +1,121 @@
+.card-search {
+  padding: 24px;
+  display: flex;
+  column-gap: 20px;
+  row-gap: 15px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  @media (max-width: 1000px) {
+    padding: 12px 16px;
+    flex-direction: column;
+    gap: 12px;
+    align-items: start;
+  }
+  &__left {
+    //width: calc(881 / 1244 * 100%);
+    display: flex;
+    align-items: center;
+    gap: 23px;
+    @media (max-width: 1000px) {
+      width: 100%;
+      flex-direction: column;
+      gap: 12px;
+      
+    }
+  }
+  &__box-img {
+    width: 80px;
+    height: 80px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    @media (max-width: 1000px) {
+      width: 100%;
+      height: 112px;
+    }
+    picture {
+      align-items: center;
+      justify-content: center;
+    }
+    img {
+      max-width: 80px;
+      min-width: 80px;
+      max-height: 80px;
+      min-width: 80px;
+      object-fit: cover;
+      @media (max-width: 1000px) {
+        max-width: 112px;
+        min-width: 112px;
+        max-height: 112px;
+        min-width: 112px;
+      }
+    }
+  }
+  &__desc {
+    color: var(--black, #252423);
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 120%;
+    @media (max-width: 1000px) {
+      font-size: 16px;
+    }
+  }
+  &__wrapper-desc {
+    max-width: 778px;
+    display: flex;
+    flex-direction: column;
+    @media (max-width: 1000px) {
+      max-width: 100%;
+      width: 100%;
+    }
+  }
+  .path {
+    padding: 7px 0 0 0;
+    @media (max-width: 1000px) {
+      padding: 13px 0 0 0;
+    }
+  }
+  &__right {
+    //width: calc(319 / 1244 * 100%);
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    @media (max-width: 1000px) {
+      width: 100%;
+      align-items: start;
+      flex-direction: column;
+    }
+    .box-info {
+      gap: 3px;
+      .name {
+        font-size: 16px;
+        line-height: 120%;
+        @media (max-width: 1000px) {
+          font-size: 15px;
+        }
+      }
+      .price {
+        color: var(--black, #252423);
+        font-size: 20px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 120%;
+        @media (max-width: 1000px) {
+          font-size: 18px;
+        }
+      }
+    }
+  }
+  .link-detailed {
+    width: 139px;
+    border-radius: 1000px;
+    @media (max-width: 1000px) {
+      width: 100%;
+      height: 44px;
+      font-size: 16px;
+    }
+  }
+}

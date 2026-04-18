@@ -1,0 +1,30 @@
+.card-customer {
+  max-height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  @media (max-width: 1400px) {
+    max-height: 140px;
+  }
+
+  @media (max-width: 1000px) {
+    max-height: 108px;
+  }
+
+  picture {
+    height: auto;
+  }
+
+  img {
+    max-height: 160px;
+
+    @media (max-width: 1400px) {
+      max-height: 140px;
+    }
+
+    @media (max-width: 1000px) {
+      max-height: 108px;
+    }
+  }
+}

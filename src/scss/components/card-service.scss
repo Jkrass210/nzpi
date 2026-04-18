@@ -1,0 +1,94 @@
+.card-service {
+  height: 100%;
+  min-height: 256px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  justify-content: space-between;
+  border-radius: 24px;
+  background-color: var(--white);
+  background-image: url("../img/card-service/bg.svg");
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center right 32px;
+  @media (max-width: 1000px) {
+    position: relative;
+    min-height: auto;
+    padding: 24px;
+    background-image: none;
+    &::after {
+      pointer-events: none;
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 48px;
+      background-image: url("../img/card-service/bg1000.svg");
+      background-repeat: no-repeat;
+      background-size: cover;
+    }
+  }
+  
+  &__top {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    @media (max-width: 1000px) {
+      position: relative;
+    }
+  }
+  &__box-img {
+    max-width: 52px;
+    min-width: 52px;
+    max-height: 52px;
+    min-height: 52px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    @media (max-width: 1000px) {
+      max-width: 48px;
+      min-width: 48px;
+      max-height: 48px;
+      min-height: 48px;
+    }
+    img {
+      max-width: 52px;
+      max-height: 52px;
+      @media (max-width: 1000px) {
+        max-width: 48px;
+        max-height: 48px;
+      }
+    }
+    
+  }
+  &__title {
+    color: var(--black, #252423);
+    font-size: 22px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 125%;
+    @media (max-width: 1200px) {
+      font-size: 20px;
+    }
+    @media (max-width: 1000px) {
+      font-size: 18px;
+    }
+  }
+  &__desc {
+    color: var(--black, #252423);
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 125%;
+    @media (max-width: 1200px) {
+      font-size: 15px;
+    }
+    @media (max-width: 1000px) {
+      position: relative;
+      z-index: 1;
+    }
+  }
+}

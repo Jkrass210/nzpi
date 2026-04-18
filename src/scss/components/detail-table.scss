@@ -1,0 +1,64 @@
+.detail-table {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  @media (max-width: 1000px) {
+    gap: 16px;
+  }
+  &__title {
+    color: var(--black, #252423);
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    @media (max-width: 1000px) {
+      font-size: 16px;
+    }
+  }
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    @media (max-width: 1000px) {
+      gap: 12px;
+    }
+  }
+  &__line {
+    display: flex;
+    justify-content: space-between;
+    .name {
+      color: var(--text-gray, #B7B7B6);
+      font-size: 17px;
+      text-align: start;
+      font-style: normal;
+      font-weight: 400;
+      line-height: normal;
+      display: flex;
+      align-items: end;
+      @media (max-width: 1000px) {
+        font-size: 14px;
+      }
+    }
+    .between {
+      margin: 0 8px;
+      min-width: 26px;
+      flex: 1;
+      background-image: linear-gradient(to right, #A1A1A2 0%, #A1A1A2 60%, transparent 40%, transparent 100%);
+      background-size: 10px 0.9px;
+      background-position: left bottom 4px;
+      background-repeat: repeat-x;
+    }
+    .info {
+      max-width: 160px;
+      color: var(--black, #252423);
+      text-align: right;
+      font-size: 17px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: normal;
+      @media (max-width: 1000px) {
+        font-size: 14px;
+      }
+    }
+  }
+}

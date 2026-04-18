@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+@@include('html/components/head.html',{"title":"Партнеры"})
+
+<body>
+  @@include('html/boxs/preloader.html')
+
+  <div class="container-wrapper">
+    <div class="main-aside">
+      @@include('html/components/aside.html')
+    </div>
+    <div class="main-body">
+      @@include('html/components/header.html')
+      <main class="main">
+        <div class="path">
+          <div class="container">
+            <div class="path__line">
+              <a href="#" class="path-link">Главная страница</a>
+              <span class="path-link">Партнеры</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="page-title">
+          <div class="container">
+            <h1 class="page-title__text">Партнеры</h1>
+          </div>
+        </div>
+
+        <section class="mt-40 section-partners-map">
+          <div class="container">
+            <div class="box-partners">
+              <div class="static-text">
+                <p>Поставляем продукцию по всей Российской Федерации, а также в Республику Беларусь, Казахстан, Узбекистан и Кыргызстан</p>
+                <p>Обеспечиваем критические узлы производства и строительных объектов надёжным и качественным профессиональным инструментом</p>
+              </div>
+            </div>
+            <div class="box-partners-map">
+              @@include('html/components/partners-map.html')
+            </div>
+          </div>
+        </section>
+
+        <section class="mt-124">
+          <div class="section-title-2">
+            <div class="container">
+              <h2 class="section-title-2__text">
+                Среди заказчиков — крупные <br>промышленные предприятия:
+              </h2>
+            </div>
+          </div>
+
+          <div class="tabs-swipers">
+            <div class="container">
+              <div class="tabs-swipers__wrapper js-tabs-swipers">
+                <div class="tabs-swipers__line-buttons js-tabs-swipers-line">
+                  <div class="swiper-tabs-btn swiper">
+                    <div class="swiper-wrapper">
+                      <div class="swiper-slide">
+                        <button class="tabs-swipers__btn btn-reset js-tabs-swipers-btn" data-tab="1">
+                          <span class="text">Металлургия</span>
+                        </button>
+                      </div>
+                      <div class="swiper-slide">
+                        <button class="tabs-swipers__btn btn-reset js-tabs-swipers-btn" data-tab="2">
+                          <span class="text">Машиностроение</span>
+                        </button>
+                      </div>
+                      <div class="swiper-slide">
+                        <button class="tabs-swipers__btn btn-reset js-tabs-swipers-btn" data-tab="3">
+                          <span class="text">Авиастроение</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="tabs-swipers__content js-tabs-swipers-content">
+                  <div class="tabs-swipers__pane js-tabs-swipers-pane" data-tab="1" data-images='["img/tabs-swipers/1.png","img/tabs-swipers/2.png","img/tabs-swipers/3.png","img/tabs-swipers/4.png","img/tabs-swipers/5.png","img/tabs-swipers/2.png","img/tabs-swipers/3.png","img/tabs-swipers/4.png"]'></div>
+                  <div class="tabs-swipers__pane js-tabs-swipers-pane" data-tab="2" data-images='["img/tabs-swipers/2.png","img/tabs-swipers/2.png","img/tabs-swipers/4.png"]'></div>
+                  <div class="tabs-swipers__pane js-tabs-swipers-pane" data-tab="3" data-images='["img/tabs-swipers/4.png","img/tabs-swipers/1.png","img/tabs-swipers/3.png","img/tabs-swipers/2.png"]'></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="mt-124">
+          <div class="container">
+            <div class="partners">
+              <div class="partners__content">
+                <p class="partners__desc">
+                  Интересует сотрудничество или поставка инструмента?<br>
+                  Оставьте свои контакты и мы вам перезвоним!
+                </p>
+
+                <button class="btn-partners btn-reset js-open-modal" data-modal="submit-application">
+                  <span class="text">Сотрудничать</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+      @@include('html/components/footer.html')
+      @@include('html/components/modal.html')
+      @@include('html/boxs/cookie.html')
+    </div>
+  </div>
+</body>
+
+</html>

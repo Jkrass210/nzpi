@@ -1,0 +1,28 @@
+.list-guarantee {
+  display: grid;
+  grid-template-columns: 1fr minmax(194px, 200px) 1fr;
+  @media (max-width: 1400px) {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  @media (max-width: 1000px) {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  li {
+    flex: 1;
+    padding: 0 36px;
+    border-right: 1px solid var(--gray-30, #E5E5E5);
+    @media (max-width: 1400px) {
+      padding: 0;
+      border: none;
+    }
+    &:first-child {
+      padding-left: 0;
+    }
+    &:last-child {
+      padding-right: 0;
+      border: none;
+    }
+  }
+}

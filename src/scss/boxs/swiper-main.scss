@@ -1,0 +1,110 @@
+.swiper-main {
+  border-radius: 24px;
+
+  &-pagination {
+    display: none;
+
+    @media (max-width: 1000px) {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+
+      .swiper-pagination-bullet {
+        position: relative;
+        overflow: hidden;
+        margin: 0 !important;
+        opacity: 1;
+        background-color: var(--gray-30, #E5E5E5);
+        transition: width 0.4s ease-in-out, border-radius 0.4s ease-in-out, background-color 0.4s ease-in-out;
+
+        &::after {
+          content: '';
+          border-radius: 100px;
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 0;
+          height: 100%;
+          opacity: 0;
+          background-color: var(--green);
+          transition: width 8s linear, opacity 0.3s ease;
+        }
+
+        &.swiper-pagination-bullet-active {
+          position: relative;
+          overflow: hidden;
+          width: 52px;
+          border-radius: 1000px;
+
+          &::after {
+            width: 100%;
+            opacity: 1;
+            animation: expandWidth 8s linear forwards;
+            transition: width 8s linear, opacity 0.3s ease;
+          }
+        }
+      }
+    }
+  }
+
+  .swiper-nav-group {
+    padding: 0;
+    position: absolute;
+    z-index: 2;
+    right: 0;
+    bottom: 0;
+    padding: 10px;
+    background-color: var(--gray-10, #F5F5F5);
+    border-radius: 20px 0 0 0;
+
+    @media (max-width: 1000px) {
+      padding: 19px 0 0 0;
+      position: static;
+      align-items: center;
+      justify-content: center;
+
+      .swiper-nav-group__btns {
+        display: none;
+      }
+    }
+
+    &::after,
+    &::before {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      background-color: var(--gray-10, #F5F5F5);
+
+      mask: radial-gradient(circle 20px at top left,
+          transparent 20px,
+          black 21px);
+
+      @media (max-width: 1000px) {
+        display: none;
+      }
+    }
+
+    &::after {
+      bottom: 100%;
+      right: 0;
+    }
+
+    &::before {
+      bottom: 0;
+      right: 100%;
+    }
+  }
+}
+
+@keyframes expandWidth {
+  0% {
+    width: 0%;
+  }
+
+  100% {
+    width: 100%;
+  }
+}

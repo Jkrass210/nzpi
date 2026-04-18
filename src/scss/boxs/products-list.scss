@@ -1,0 +1,8 @@
+.products-list {
+  @media (max-width: 1200px) {
+    overflow: hidden;
+  }
+  &__box-swiper {
+    margin: 0 0 42px;
+  }
+}

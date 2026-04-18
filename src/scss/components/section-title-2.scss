@@ -1,0 +1,18 @@
+.section-title-2 {
+  &__text {
+    max-width: 590px;
+    color: var(--black, #252423);
+    font-size: 28px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 130%;
+    @media (max-width: 1000px) {
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 120%;
+      br {
+        display: none;
+      }
+    }
+  }
+}

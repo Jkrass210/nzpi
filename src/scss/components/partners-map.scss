@@ -1,0 +1,48 @@
+.partners-map {
+  &:has(.map-RF:hover) {
+    .map-RF-LOC {
+      animation: markerJump 0.6s ease-out;
+    }
+  }
+  &:has(.map-BEL:hover) {
+    .map-BEL-LOC {
+      animation: markerJump 0.6s ease-out;
+    }
+  }
+  &:has(.map-KZ:hover) {
+    .map-KZ-LOC {
+      animation: markerJump 0.6s ease-out;
+    }
+  }
+  &:has(.map-UZ:hover) {
+    .map-UZ-LOC {
+      animation: markerJump 0.6s ease-out;
+    }
+  }
+  &:has(.map-KR:hover) {
+    .map-KR-LOC {
+      animation: markerJump 0.6s ease-out;
+    }
+  }
+  .map-RF, .map-KZ, .map-BEL, .map-UZ, .map-KR {
+    transition: fill 0.4s ease-in-out;
+    &:hover {
+      fill: #1ecc54;
+    }
+  }
+}
+
+@keyframes markerJump {
+  0% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(-4px);
+  }
+  60% {
+    transform: translateY(2px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}

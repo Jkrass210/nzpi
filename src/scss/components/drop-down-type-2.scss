@@ -1,0 +1,182 @@
+.drop-down-type-2 {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  &.selected {
+    .drop-down-type-2__top {
+      padding: 0 20px 0 0;
+    }
+    .drop-down-type-2__btn {
+      padding: 17px 0 17px 20px;
+    }
+    .count {
+      display: flex;
+    }
+    .drop-down-type-2__close {
+      display: flex;
+    }
+  }
+  &.active {
+    .drop-down-type-2__top {
+      border-radius: 20px 20px 0 0;
+      &::after,&::before {
+        opacity: 1;
+        visibility: visible;
+      }
+    }
+    .drop-down-type-2__btn {
+      svg {
+        transform: rotate(180deg);
+      }
+    }
+
+    .drop-down-type-2__box {
+      opacity: 1;
+      visibility: visible;
+      @media (max-width: 1000px) {
+        display: flex;
+      }
+    }
+  }
+  &__top {
+    width: fit-content;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    border-radius: 20px;
+    background-color: var(--gray-20, #EDEDED);
+    transition: border-radius 0.2s ease-in-out;
+    @media (max-width: 1000px) {
+      width: 100%;
+      //justify-content: space-between;
+    }
+    &::after {
+      opacity: 0;
+      visibility: hidden;
+      content: '';
+      position: absolute;
+      width: 100%;
+      bottom: -12px;
+      height: 12px;
+      background-color: var(--gray-20, #EDEDED);
+      transition: opacity 0.2s ease-in-out, visibility 0.4s ease-in-out;
+      @media (max-width: 1000px) {
+        display: none;
+      }
+    }
+    &::before {
+      opacity: 0;
+      visibility: hidden;
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      bottom: -12px;
+      right: -20px;
+      background-image: url('../img/drop-down-type-2/bg.svg');
+      transition: opacity 0.2s ease-in-out, visibility 0.4s ease-in-out;
+      @media (max-width: 1000px) {
+        display: none;
+      }
+    }
+  }
+  &__btn {
+    position: relative;
+    padding: 17px 20px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--black, #252423);
+    font-size: 17px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 125%;
+
+    @media (max-width: 1000px) {
+      height: 52px;
+      width: 100%;
+    }
+    
+    .count {
+      width: 21px;
+      height: 21px;
+      flex-shrink: 0;
+      background-color: var(--green);
+      border-radius: 100%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      color: var(--white, #FFF);
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: 125%;
+    }
+    .svg {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    svg {
+      transition: transform 0.2s ease-in-out;
+    }
+  }
+  &__close {
+    width: 21px;
+    height: 21px;
+    flex-shrink: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    border-radius: 100%;
+    color: var(--white);
+    background-color: var(--black, #252423);
+  }
+  &__box {
+    min-width: calc(100% + 132px);
+    position: absolute;
+    top: calc(100% + 12px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 0 20px 20px 20px;
+    background-color: var(--gray-20, #EDEDED);
+    opacity: 0;
+    box-shadow: 0 3px 3px rgba(0, 0, 0, 0.12);
+    visibility: hidden;
+    transition: opacity 0.2s ease-in-out, visibility 0.2s ease-in-out;
+    @media (max-width: 1000px) {
+      min-width: 100%;
+      border-radius: 0 0 20px 20px;
+      position: static;
+      display: none;
+      overflow: visible;
+      opacity: 1;
+      box-shadow: none;
+    }
+  }
+  &__box-submit {
+    padding: 8px 20px 12px;
+  }
+  &__submit {
+    padding: 5px 20px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    border-radius: 12px;
+    color: var(--white, #FFF);
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 120%;
+    background-color: var(--green);
+    @media (min-width: 1001px) {
+      &:focus-visible,&:hover {
+        color: var(--black, #252423);
+        background-color: var(--gray-30, #E5E5E5);
+      }
+    }
+  }
+}
