@@ -157,3 +157,32 @@
   </article>
 
 </aside>
+<script>
+  (function () {
+    try {
+      if (!window.matchMedia('(min-width: 1401px)').matches) return;
+      if (localStorage.getItem('asideMenuClosed') === 'true') return;
+
+      var aside = document.querySelector('.js-aside');
+      var menu = aside && aside.querySelector('.js-aside-menu');
+      var topMenu = document.querySelector('.js-top-menu');
+
+      if (!aside || !menu) return;
+
+      aside.classList.add('active');
+      menu.classList.add('active');
+      aside.querySelectorAll('.js-aside-point').forEach(function (point) {
+        point.classList.add('active');
+      });
+
+      if (topMenu) {
+        topMenu.classList.add('top-hidden');
+        document.querySelectorAll('.js-top-point').forEach(function (point) {
+          point.classList.add('top-hidden');
+        });
+      }
+    } catch (e) {
+      /* localStorage или matchMedia недоступны */
+    }
+  })();
+</script>

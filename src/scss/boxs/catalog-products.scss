@@ -2,7 +2,7 @@
   &__wrapper {
     margin-top: 24px;
   }
-  &__list {
+  /*&__list {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(290px, 302px));
     justify-content: center;
@@ -12,6 +12,28 @@
     }
     @media (max-width: 1000px) {
       grid-template-columns: repeat(auto-fit, minmax(150px, 156px));
+      gap: 16px;
+    }
+  }*/
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+    li {
+      width: calc((100% / 4) - (28px * 3 / 4));
+      min-width: 290px;
+      @media (max-width: 1200px) {
+        width: calc((100% / 3) - (24px * 2 / 3));
+      }
+      @media (max-width: 1000px) {
+        width: calc((100% / 2) - (16px / 2));
+        min-width: 150px;
+      }
+    }
+    @media (max-width: 1200px) {
+      gap: 24px;
+    }
+    @media (max-width: 1000px) {
       gap: 16px;
     }
   }

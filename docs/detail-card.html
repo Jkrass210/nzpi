@@ -4,9 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Каталог карточка</title>
-  <link href="css/normalize.min.css?_v=20260410131401" rel="stylesheet">
-  <link href="css/swiper-bundle.min.css?_v=20260410131401" rel="stylesheet">
-  <link href="css/style.css?_v=20260410131401" rel="stylesheet">
+  <link href="css/normalize.min.css?_v=20260612133302" rel="stylesheet">
+  <link href="css/swiper-bundle.min.css?_v=20260612133302" rel="stylesheet">
+  <link href="css/style.css?_v=20260612133302" rel="stylesheet">
+  <link href="css/style0.css?_v=20260612133302" rel="stylesheet">
 
   <script>
     window.addEventListener('load', function () {
@@ -15,14 +16,14 @@
     });
   </script>
 
-  <script src="https://api-maps.yandex.ru/2.1/?apikey=93db7d8d-d126-4f79-9f10-621804bddd7f&lang=ru_RU&_v=20260410131401"></script>
+  <script src="https://api-maps.yandex.ru/2.1/?apikey=93db7d8d-d126-4f79-9f10-621804bddd7f&lang=ru_RU&_v=20260612133302"></script>
   
-  <script src="js/jquery-3.7.1.min.js?_v=20260410131401" defer></script>
-  <script src="js/jquery.validate.min.js?_v=20260410131401" defer></script>
-  <script src="js/jquery.inputmask.min.js?_v=20260410131401" defer></script>
-  <script src="js/swiper-bundle.min.js?_v=20260410131401" defer></script>
-  <script src="js/fslightbox.js?_v=20260410131401" defer></script>
-  <script type="module" src="js/main.js?_v=20260410131401"></script>
+  <script src="js/jquery-3.7.1.min.js?_v=20260612133302" defer></script>
+  <script src="js/jquery.validate.min.js?_v=20260612133302" defer></script>
+  <script src="js/jquery.inputmask.min.js?_v=20260612133302" defer></script>
+  <script src="js/swiper-bundle.min.js?_v=20260612133302" defer></script>
+  <script src="js/fslightbox.js?_v=20260612133302" defer></script>
+  <script type="module" src="js/main.js?_v=20260612133302"></script>
 </head>
 
 
@@ -194,6 +195,35 @@
   </article>
 
 </aside>
+<script>
+  (function () {
+    try {
+      if (!window.matchMedia('(min-width: 1401px)').matches) return;
+      if (localStorage.getItem('asideMenuClosed') === 'true') return;
+
+      var aside = document.querySelector('.js-aside');
+      var menu = aside && aside.querySelector('.js-aside-menu');
+      var topMenu = document.querySelector('.js-top-menu');
+
+      if (!aside || !menu) return;
+
+      aside.classList.add('active');
+      menu.classList.add('active');
+      aside.querySelectorAll('.js-aside-point').forEach(function (point) {
+        point.classList.add('active');
+      });
+
+      if (topMenu) {
+        topMenu.classList.add('top-hidden');
+        document.querySelectorAll('.js-top-point').forEach(function (point) {
+          point.classList.add('top-hidden');
+        });
+      }
+    } catch (e) {
+      /* localStorage или matchMedia недоступны */
+    }
+  })();
+</script>
     </div>
     <div class="main-body">
       <header class="header">

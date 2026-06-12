@@ -2419,6 +2419,14 @@ picture {
   position: relative;
 }
 
+.box-customers__box-swiper:has(.--prev.swiper-button-disabled)::after {
+  opacity: 0;
+}
+
+.box-customers__box-swiper:has(.--next.swiper-button-disabled)::before {
+  opacity: 0;
+}
+
 .box-customers__box-swiper::after,
 .box-customers__box-swiper::before {
   pointer-events: none;
@@ -2431,6 +2439,8 @@ picture {
   width: 192px;
   background: -webkit-gradient(linear, right top, left top, from(rgba(245, 245, 245, 0)), to(#F5F5F5));
   background: linear-gradient(270deg, rgba(245, 245, 245, 0) 0%, #F5F5F5 100%);
+  -webkit-transition: opacity 0.4s ease-in-out;
+  transition: opacity 0.4s ease-in-out;
 }
 
 .box-customers__box-swiper::before {
@@ -3096,14 +3106,34 @@ span.path-link {
   margin: 0 !important;
 }
 
+.category {
+  /*&-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 302px));
+    justify-content: center;
+    gap: 28px;
+    @media (max-width: 1200px) {
+      gap: 20px;
+    }
+    @media (max-width: 1000px) {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+  }*/
+}
+
 .category-list {
-  display: -ms-grid;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 302px));
-  -webkit-box-pack: center;
-      -ms-flex-pack: center;
-          justify-content: center;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
   gap: 28px;
+}
+
+.category-list li {
+  width: calc(25% - 21px);
+  min-width: 290px;
 }
 
 .card-category {
@@ -3660,14 +3690,34 @@ span.path-link {
   margin-top: 24px;
 }
 
+.catalog-products {
+  /*&__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 302px));
+    justify-content: center;
+    gap: 28px;
+    @media (max-width: 1200px) {
+      gap: 24px;
+    }
+    @media (max-width: 1000px) {
+      grid-template-columns: repeat(auto-fit, minmax(150px, 156px));
+      gap: 16px;
+    }
+  }*/
+}
+
 .catalog-products__list {
-  display: -ms-grid;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 302px));
-  -webkit-box-pack: center;
-      -ms-flex-pack: center;
-          justify-content: center;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
   gap: 28px;
+}
+
+.catalog-products__list li {
+  width: calc(25% - 21px);
+  min-width: 290px;
 }
 
 .card-detail-product {
@@ -4678,6 +4728,18 @@ span.path-link {
   display: none;
 }
 
+.tabs-swipers__pane:has(.swiper-button-lock) .swiper-nav-group__btns {
+  display: none;
+}
+
+.tabs-swipers__pane:has(.--prev.swiper-button-disabled)::after {
+  opacity: 0;
+}
+
+.tabs-swipers__pane:has(.--next.swiper-button-disabled)::before {
+  opacity: 0;
+}
+
 .tabs-swipers__pane.active {
   display: block;
 }
@@ -4716,6 +4778,8 @@ span.path-link {
   width: 192px;
   background: -webkit-gradient(linear, right top, left top, from(rgba(245, 245, 245, 0)), to(#F5F5F5));
   background: linear-gradient(270deg, rgba(245, 245, 245, 0) 0%, #F5F5F5 100%);
+  -webkit-transition: opacity 0.4s ease-in-out;
+  transition: opacity 0.4s ease-in-out;
 }
 
 .tabs-swipers__pane::before {
@@ -7362,6 +7426,10 @@ span.path-link {
     font-size: 18px;
   }
 
+  .category-list li {
+    width: calc(33.3333333333% - 13.3333333333px);
+  }
+
   .category-list {
     gap: 20px;
   }
@@ -7380,6 +7448,10 @@ span.path-link {
 
   .section-catalog-products .container::before {
     display: none;
+  }
+
+  .catalog-products__list li {
+    width: calc(33.3333333333% - 16px);
   }
 
   .catalog-products__list {
@@ -8298,9 +8370,12 @@ span.path-link {
     gap: 8px;
   }
 
+  .category-list li {
+    width: 100%;
+    min-width: unset;
+  }
+
   .category-list {
-    -ms-grid-columns: 1fr;
-    grid-template-columns: 1fr;
     gap: 12px;
   }
 
@@ -8515,8 +8590,12 @@ span.path-link {
             box-shadow: none;
   }
 
+  .catalog-products__list li {
+    width: calc(50% - 8px);
+    min-width: 150px;
+  }
+
   .catalog-products__list {
-    grid-template-columns: repeat(auto-fit, minmax(150px, 156px));
     gap: 16px;
   }
 

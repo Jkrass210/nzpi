@@ -1,87 +1,35 @@
-/*export function initAside() {
-  const aside = document.querySelector('.js-aside');
-  const openButtons = document.querySelectorAll('.js-aside-open');
+const STORAGE_KEY = 'asideMenuClosed';
+const DESKTOP_MQ = window.matchMedia('(min-width: 1401px)');
 
-  if (!aside || !openButtons.length) return;
+const isDesktop = () => DESKTOP_MQ.matches;
 
-  const menu = aside.querySelector('.js-aside-menu');
-  const closeButtons = aside.querySelectorAll('.js-aside-close');
-  const points = aside.querySelectorAll('.js-aside-point');
+const isAsideClosedByUser = () => {
+  try {
+    return localStorage.getItem(STORAGE_KEY) === 'true';
+  } catch {
+    return false;
+  }
+};
 
-  if (!menu) return;
+const persistAsideClosed = () => {
+  if (!isDesktop()) return;
 
-  let pointsTimeout = null;
-  let closeTimeout = null;
+  try {
+    localStorage.setItem(STORAGE_KEY, 'true');
+  } catch {
+    /* localStorage недоступен */
+  }
+};
 
-  const openAside = () => {
-    if (closeTimeout) {
-      clearTimeout(closeTimeout);
-      closeTimeout = null;
-    }
+const persistAsideOpen = () => {
+  if (!isDesktop()) return;
 
-    aside.classList.add('active');
-    menu.classList.add('active');
-
-    pointsTimeout = setTimeout(() => {
-      points.forEach(point => point.classList.add('active'));
-    }, 500);
-  };
-
-  const closeAside = () => {
-    if (pointsTimeout) {
-      clearTimeout(pointsTimeout);
-      pointsTimeout = null;
-    }
-
-    points.forEach(point => point.classList.remove('active'));
-
-    closeTimeout = setTimeout(() => {
-      aside.classList.remove('active');
-      menu.classList.remove('active');
-    }, 500);
-  };
-
-  // Открытие
-  openButtons.forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      openAside();
-    });
-  });
-
-  // Закрытие по кнопкам
-  closeButtons.forEach(btn => {
-    btn.addEventListener('click', closeAside);
-  });
-
-  // Закрытие по ссылке
-  menu.addEventListener('click', (e) => {
-    if (e.target.closest('a')) {
-      closeAside();
-    }
-  });
-
-  // Закрытие по клику вне aside
-  document.addEventListener('click', (e) => {
-    const clickedOpenBtn = e.target.closest('.js-aside-open');
-
-    if (
-      aside.classList.contains('active') &&
-      !aside.contains(e.target) &&
-      !clickedOpenBtn
-    ) {
-      closeAside();
-    }
-  });
-
-  // Закрытие по ESC
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && aside.classList.contains('active')) {
-      closeAside();
-    }
-  });
-}*/
-
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+  } catch {
+    /* localStorage недоступен */
+  }
+};
 
 export function initAside() {
   const aside = document.querySelector('.js-aside');
@@ -100,43 +48,66 @@ export function initAside() {
 
   let pointsTimeout = null;
   let closeTimeout = null;
-
   let topPointsTimeout = null;
   let topCloseTimeout = null;
 
-  /* =========================
-    TOP MENU (через top-hidden)
-  ========================= */
+  const clearAsideTimers = () => {
+    if (pointsTimeout) {
+      clearTimeout(pointsTimeout);
+      pointsTimeout = null;
+    }
 
-  const hideTopMenu = () => {
-    if (!topMenu) return;
+    if (closeTimeout) {
+      clearTimeout(closeTimeout);
+      closeTimeout = null;
+    }
+  };
 
+  const clearTopTimers = () => {
     if (topPointsTimeout) {
       clearTimeout(topPointsTimeout);
       topPointsTimeout = null;
     }
 
-    // 1. Сначала скрываем поинты
+    if (topCloseTimeout) {
+      clearTimeout(topCloseTimeout);
+      topCloseTimeout = null;
+    }
+  };
+
+  /* =========================
+    TOP MENU (через top-hidden)
+  ========================= */
+
+  const hideTopMenu = (instant = false) => {
+    if (!topMenu) return;
+
+    clearTopTimers();
+
     topPoints.forEach(point => point.classList.add('top-hidden'));
 
-    // 2. Потом контейнер
+    if (instant) {
+      topMenu.classList.add('top-hidden');
+      return;
+    }
+
     topCloseTimeout = setTimeout(() => {
       topMenu.classList.add('top-hidden');
     }, 500);
   };
 
-  const showTopMenu = () => {
+  const showTopMenu = (instant = false) => {
     if (!topMenu) return;
 
-    if (topCloseTimeout) {
-      clearTimeout(topCloseTimeout);
-      topCloseTimeout = null;
-    }
+    clearTopTimers();
 
-    // 1. Сначала показываем контейнер
     topMenu.classList.remove('top-hidden');
 
-    // 2. Потом поинты
+    if (instant) {
+      topPoints.forEach(point => point.classList.remove('top-hidden'));
+      return;
+    }
+
     topPointsTimeout = setTimeout(() => {
       topPoints.forEach(point => point.classList.remove('top-hidden'));
     }, 500);
@@ -146,66 +117,99 @@ export function initAside() {
     ASIDE
   ========================= */
 
-  const openAside = () => {
-    if (closeTimeout) {
-      clearTimeout(closeTimeout);
-      closeTimeout = null;
-    }
+  const openAside = ({ instant = false, persist = true } = {}) => {
+    clearAsideTimers();
 
-    // скрываем верхнее меню
-    hideTopMenu();
+    hideTopMenu(instant);
 
     aside.classList.add('active');
     menu.classList.add('active');
 
-    pointsTimeout = setTimeout(() => {
+    if (instant) {
       points.forEach(point => point.classList.add('active'));
-
-    }, 500);
-  };
-
-  const closeAside = () => {
-    if (pointsTimeout) {
-      clearTimeout(pointsTimeout);
-      pointsTimeout = null;
+    } else {
+      pointsTimeout = setTimeout(() => {
+        points.forEach(point => point.classList.add('active'));
+      }, 500);
     }
 
-    // 1. Скрываем поинты aside
+    if (persist) {
+      persistAsideOpen();
+    }
+  };
+
+  const closeAside = ({ instant = false, persist = true } = {}) => {
+    clearAsideTimers();
+
     points.forEach(point => point.classList.remove('active'));
 
-    // 2. Потом закрываем контейнер aside
-    closeTimeout = setTimeout(() => {
+    const finishClose = () => {
       aside.classList.remove('active');
       menu.classList.remove('active');
+      showTopMenu(instant);
+    };
 
-      // 👉 возвращаем верхнее меню
-      showTopMenu();
+    if (instant) {
+      finishClose();
+    } else {
+      closeTimeout = setTimeout(finishClose, 500);
+    }
 
-    }, 500);
+    if (persist) {
+      persistAsideClosed();
+    }
+  };
+
+  const applyDesktopInitialState = () => {
+    if (isAsideClosedByUser()) {
+      closeAside({ instant: true, persist: false });
+      return;
+    }
+
+    openAside({ instant: true, persist: false });
+  };
+
+  const applyMobileInitialState = () => {
+    closeAside({ instant: true, persist: false });
+  };
+
+  const applyInitialState = () => {
+    if (isDesktop()) {
+      applyDesktopInitialState();
+    } else {
+      applyMobileInitialState();
+    }
   };
 
   /* =========================
     EVENTS
   ========================= */
 
+  applyInitialState();
+
+  DESKTOP_MQ.addEventListener('change', applyInitialState);
+
   openButtons.forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      //e.stopPropagation();
+    btn.addEventListener('click', () => {
       openAside();
     });
   });
 
   closeButtons.forEach(btn => {
-    btn.addEventListener('click', closeAside);
+    btn.addEventListener('click', () => {
+      closeAside();
+    });
   });
 
   menu.addEventListener('click', (e) => {
-    if (e.target.closest('a')) {
+    if (!isDesktop() && e.target.closest('a')) {
       closeAside();
     }
   });
 
   document.addEventListener('click', (e) => {
+    if (isDesktop()) return;
+
     const clickedOpenBtn = e.target.closest('.js-aside-open');
 
     if (
@@ -213,13 +217,15 @@ export function initAside() {
       !aside.contains(e.target) &&
       !clickedOpenBtn
     ) {
-      closeAside();
+      closeAside({ persist: false });
     }
   });
 
   document.addEventListener('keydown', (e) => {
+    if (isDesktop()) return;
+
     if (e.key === 'Escape' && aside.classList.contains('active')) {
-      closeAside();
+      closeAside({ persist: false });
     }
   });
 }
