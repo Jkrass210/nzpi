@@ -119,11 +119,12 @@ function initSwiperSliders() {
 
     if (slider.classList.contains('swiper-products-list')) {
       uniqueOptions = {
-        slidesPerView: 'auto',
+        slidesPerView: 2,
         spaceBetween: 12,
         slidesPerGroup: 1,
         breakpoints: {
-          700: { slidesPerGroup: 3 },
+          400: { slidesPerView: 'auto' },
+          700: { slidesPerGroup: 3, slidesPerView: 'auto' },
         },
         watchSlidesProgress: true,
         lazy: true,

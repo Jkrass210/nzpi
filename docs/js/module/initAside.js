@@ -1,5 +1,9 @@
 const STORAGE_KEY = 'asideMenuClosed';
 const DESKTOP_MQ = window.matchMedia('(min-width: 1401px)');
+const PANEL_TRANSITION_MS = 200;
+const POINTS_FADE_MS = 280;
+const REVEAL_DELAY_MS = PANEL_TRANSITION_MS + 20;
+const CLOSE_DELAY_MS = POINTS_FADE_MS;
 
 const isDesktop = () => DESKTOP_MQ.matches;
 
@@ -93,7 +97,7 @@ export function initAside() {
 
     topCloseTimeout = setTimeout(() => {
       topMenu.classList.add('top-hidden');
-    }, 500);
+    }, CLOSE_DELAY_MS);
   };
 
   const showTopMenu = (instant = false) => {
@@ -110,7 +114,7 @@ export function initAside() {
 
     topPointsTimeout = setTimeout(() => {
       topPoints.forEach(point => point.classList.remove('top-hidden'));
-    }, 500);
+    }, REVEAL_DELAY_MS);
   };
 
   /* =========================
@@ -122,6 +126,8 @@ export function initAside() {
 
     hideTopMenu(instant);
 
+    points.forEach(point => point.classList.remove('is-hiding'));
+
     aside.classList.add('active');
     menu.classList.add('active');
 
@@ -130,7 +136,7 @@ export function initAside() {
     } else {
       pointsTimeout = setTimeout(() => {
         points.forEach(point => point.classList.add('active'));
-      }, 500);
+      }, REVEAL_DELAY_MS);
     }
 
     if (persist) {
@@ -141,9 +147,10 @@ export function initAside() {
   const closeAside = ({ instant = false, persist = true } = {}) => {
     clearAsideTimers();
 
-    points.forEach(point => point.classList.remove('active'));
-
     const finishClose = () => {
+      points.forEach(point => {
+        point.classList.remove('active', 'is-hiding');
+      });
       aside.classList.remove('active');
       menu.classList.remove('active');
       showTopMenu(instant);
@@ -152,7 +159,8 @@ export function initAside() {
     if (instant) {
       finishClose();
     } else {
-      closeTimeout = setTimeout(finishClose, 500);
+      points.forEach(point => point.classList.add('is-hiding'));
+      closeTimeout = setTimeout(finishClose, CLOSE_DELAY_MS);
     }
 
     if (persist) {
@@ -186,6 +194,11 @@ export function initAside() {
   ========================= */
 
   applyInitialState();
+
+  requestAnimationFrame(() => {
+    document.documentElement.classList.remove('aside-persist-open');
+    document.documentElement.classList.add('aside-ready');
+  });
 
   DESKTOP_MQ.addEventListener('change', applyInitialState);
 

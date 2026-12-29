@@ -2,6 +2,7 @@ import { testWebP } from './module/testWebP.js';
 import { onReady } from './module/onReady.js';
 import { initScrollBox } from './module/initScrollBox.js';
 import { initAside } from './module/initAside.js';
+import { initFixedHead } from './module/initFixedHead.js';
 import { initDropDownCatalog } from './module/initDropDownCatalog.js';
 import { initDropDownType1 } from './module/initDropDownType1.js';
 import { initFormValidation } from './module/initFormValidation.js';
@@ -37,6 +38,10 @@ onReady(() => {
 
   if (document.querySelectorAll('.js-aside').length) {
     initAside();
+  }
+
+  if (document.querySelector('.header__line-top')) {
+    initFixedHead();
   }
 
   if (document.querySelectorAll('.drop-down-catalog').length) {

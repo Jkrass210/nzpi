@@ -124,9 +124,14 @@ picture {
 
 .container-wrapper:has(.aside.active) {
   
-  @media (max-width: 1920px) and (min-width: 1401px) {
+  @media (max-width: 1920px) and (min-width: 1451px) {
     .main-body {
       width: calc(100% - 364px);
+    }
+  }
+  @media (max-width: 1450px) and (min-width: 1401px) {
+    .main-body {
+      width: calc(100% - 310px);
     }
   }
   @media (min-width: 1401px) {

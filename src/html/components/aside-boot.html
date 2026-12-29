@@ -1,0 +1,11 @@
+<script>
+  (function () {
+    try {
+      if (!window.matchMedia('(min-width: 1401px)').matches) return;
+      if (localStorage.getItem('asideMenuClosed') === 'true') return;
+      document.documentElement.classList.add('aside-persist-open');
+    } catch (e) {
+      /* localStorage или matchMedia недоступны */
+    }
+  })();
+</script>
